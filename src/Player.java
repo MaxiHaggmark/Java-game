@@ -67,5 +67,7 @@ public class Player {
 	public int getYLocation() {
 		return yLocation;
 	}
+	
+	
 
 }
