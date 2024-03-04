@@ -1,37 +1,42 @@
-
 import javafx.application.*;
 import javafx.stage.Stage;
 import javafx.scene.layout.*;
 import javafx.scene.*;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 
 public class Main extends Application {
 
 	public static void main(String[] args) {
-		 launch(args);
+		launch(args);
 	}
-	
-	 public void start(Stage primaryStage) {
-	        primaryStage.setTitle("Gundown Sundown");
-	        primaryStage.setWidth(1416);
-	        primaryStage.setHeight(939);
 
-	        Player player = new Player(25, 50, 5, 100, 100);
-	        Location location = new Location(player);
+	public void start(Stage primaryStage) {
 
-	        
+		primaryStage.setTitle("Gundown Sundown");
+		primaryStage.setWidth(1416);
+		primaryStage.setHeight(939);
+
+		Player player = new Player(25, 50, 5, 100, 100);
+		Location location = new Location(player);
+
 //	        WaveHandler wHandler = new WaveHandler;
 //	        
-	        ImageView playerSprite = new ImageView(player.getSprite());
-	        playerSprite.setLayoutX(player.getXLocation());
-	        playerSprite.setLayoutY(player.getYLocation());
-	        
-	        HBox mainContent = new HBox(location, playerSprite);
-//	        
-	        Scene scene = new Scene(mainContent);
-	        primaryStage.setScene(scene);
-	        primaryStage.show();
-	        
-	    }
+
+		HBox mainContent = new HBox(location);
+
+		Scene scene = new Scene(mainContent);
+		
+		scene.setOnKeyPressed(event -> {
+			KeyCode keyPressed = event.getCode();
+			location.update(player, keyPressed);
+		});
+		
+		primaryStage.setScene(scene);
+		primaryStage.show();
+
+
+	}
 
 }

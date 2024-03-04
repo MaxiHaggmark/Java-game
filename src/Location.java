@@ -1,5 +1,6 @@
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
 public class Location extends Canvas {
@@ -12,6 +13,15 @@ public class Location extends Canvas {
 		setHeight(height);
 		drawYourself();
 		player.drawYourself(getGraphicsContext2D());
+	}
+	public void update(Player player, KeyCode keyPressed) {
+			if (player.isMovementKey(keyPressed)) {
+				GraphicsContext gc = getGraphicsContext2D();
+				player.movePlayer(keyPressed);
+				gc.clearRect(0, 0, getWidth(), getHeight());
+				drawYourself();
+				player.drawYourself(gc);
+			}
 	}
 
 	
