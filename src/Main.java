@@ -12,8 +12,8 @@ public class Main extends Application {
 	
 	 public void start(Stage primaryStage) {
 	        primaryStage.setTitle("Gundown Sundown");
-	        primaryStage.setWidth(1400);
-	        primaryStage.setHeight(925);
+	        primaryStage.setWidth(1416);
+	        primaryStage.setHeight(939);
 
 	     
 	        Location location = new Location();
