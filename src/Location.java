@@ -7,10 +7,11 @@ public class Location extends Canvas {
 	private int height = 900;
 	private WaveHandler wHandler;
 	
-	public Location() {
+	public Location(Player player) {
 		setWidth(width);
 		setHeight(height);
 		drawYourself();
+		player.drawYourself(getGraphicsContext2D());
 	}
 
 	

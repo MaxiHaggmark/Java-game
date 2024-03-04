@@ -3,6 +3,7 @@ import javafx.application.*;
 import javafx.stage.Stage;
 import javafx.scene.layout.*;
 import javafx.scene.*;
+import javafx.scene.image.ImageView;
 
 public class Main extends Application {
 
@@ -15,11 +16,17 @@ public class Main extends Application {
 	        primaryStage.setWidth(1416);
 	        primaryStage.setHeight(939);
 
-	     
-	        Location location = new Location();
+	        Player player = new Player(25, 50, 5, 100, 100);
+	        Location location = new Location(player);
+
+	        
 //	        WaveHandler wHandler = new WaveHandler;
 //	        
-	        HBox mainContent = new HBox(location);
+	        ImageView playerSprite = new ImageView(player.getSprite());
+	        playerSprite.setLayoutX(player.getXLocation());
+	        playerSprite.setLayoutY(player.getYLocation());
+	        
+	        HBox mainContent = new HBox(location, playerSprite);
 //	        
 	        Scene scene = new Scene(mainContent);
 	        primaryStage.setScene(scene);
