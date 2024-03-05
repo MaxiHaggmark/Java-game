@@ -1,21 +1,47 @@
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 
 public abstract class Enemy {
 	private int damage;
 	private int health;
 	private int attackSpeed;
-	private ArrayList<Integer> xSpawnPoints;
-	private ArrayList<Integer> ySpawnPoints;
+	//private ArrayList<Integer> xSpawnPoints;
+	//private ArrayList<Integer> ySpawnPoints;
+	static List<Integer> xSpawnPoints = Arrays.asList(100, 200, 300, 400, 900);
+	static List<Integer> ySpawnPoints = Arrays.asList(100, 200, 300, 400, 500);
 	
-	public Enemy(int damage, int health, int attackSpeed) {
+	
+	protected int xLocation;
+	protected int yLocation;
+	
+	public Enemy(int damage, int health, int attackSpeed, List<Integer> xSpawnPoints, List<Integer> ySpawnPoints) {
 		this.damage = damage;
 		this.health = health;
 		this.attackSpeed = attackSpeed;
+		 this.xSpawnPoints = xSpawnPoints;
+         this.ySpawnPoints = ySpawnPoints;
 	}
 	
 	public abstract void attack(Player player);
 	
 	public abstract void spawnYourself();
 	
+	
+	 public int getXLocation() {
+         return xLocation;
+     }
+
+     public int getYLocation() {
+         return yLocation;
+     }
+     
+     protected void setXLocation(int xLocation) {
+         this.xLocation = xLocation;
+     }
+
+     protected void setYLocation(int yLocation) {
+         this.yLocation = yLocation;
+     }
 }

@@ -63,6 +63,7 @@ public class Player {
 	                    xTest = 7;
 	                    yTest = 0;
 	                    spriteDefault = spriteRight;
+	                    
 	                    break;
 	                default:
 	                    break;

@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+
+import java.util.List;
+
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -7,14 +11,14 @@ public class Location extends Canvas {
     private int width = 1400;
     private int height = 900;
     private Player player;
-  
+    private Grunt grunt;
+    private List<Grunt> grunts = new ArrayList<>();
 
     public Location(Player player) {
         this.player = player; 
         setWidth(width);
         setHeight(height);
-        drawYourself(); 
-        player.drawYourself(getGraphicsContext2D()); 
+    
     }
 
     public void move(KeyCode keyPressed) {    // borde gå att skickas från main direkt till moveplayer
@@ -22,26 +26,27 @@ public class Location extends Canvas {
         
         if (player.isMovementKey(keyPressed)) {
             player.movePlayer(keyPressed);
-        }
-        
-       
-
-        
-       	  
-       
-    
+            GraphicsContext gc = getGraphicsContext2D();
+            
+           
+            addGrunt(); // temporärt för att testa
+            
+        }                       	          
     }
+        
     public void update() {   // uppdatare i 60 fps, vi borde typ lägga all draw här o göra denhär klassen till ett separat paket så fäljer vi kravspecce
     	GraphicsContext gc = getGraphicsContext2D();
-    	//gc.clearRect(0, 0, getWidth(), getHeight());
-    	  drawYourself(); 
-    	  player.drawYourself(gc); 
-    	player.getGun().updateBullets(); 
-        player.getGun().renderBullets(gc);
+    	gc.clearRect(0, 0, getWidth(), getHeight());
+    	
+    	  drawGame(); 
+    	 
+        
       
     }
 
-    public void drawYourself() {
+    
+
+	public void drawGame() {
         GraphicsContext gc = getGraphicsContext2D();
 
         gc.setFill(Color.DARKGOLDENROD);
@@ -55,5 +60,23 @@ public class Location extends Canvas {
         gc.setStroke(Color.BLACK);
         gc.strokeRect(35, 35, width - 70, height - 70);
         
+        player.drawYourself(gc); 
+    	player.getGun().updateBullets(); 
+        player.getGun().renderBullets(gc);
+        
+        for (Grunt grunt : grunts) {
+            grunt.renderGrunt(gc);
+        }
+        
     }
+	
+	private void addGrunt() {
+       
+        Grunt grunt = new Grunt(10, 100, 1, Enemy.xSpawnPoints, Enemy.ySpawnPoints);
+        grunt.spawnYourself();
+        grunts.add(grunt);
+    }
+  
+    
+    
 }

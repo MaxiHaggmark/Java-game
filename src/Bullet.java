@@ -16,7 +16,7 @@ public class Bullet extends Circle{
         setTranslateY(spawnY);
         this.dirX = dirX;
         this.dirY = dirY;	
-    	System.out.println("till bullet");
+    	
 	}
 
 	  public void update() {

@@ -25,7 +25,6 @@ public class Weapon{
 		  long currentTime = System.currentTimeMillis(); 
 	        if (currentTime - startShotCooldown >= Shotcooldown) {
     Bullet bullet = new Bullet(spawnX, spawnY + 45, dirX, dirY);
-    System.out.println("till attack");
     bullets.add(bullet);
     startShotCooldown = currentTime;
 	        }
@@ -53,7 +52,7 @@ public class Weapon{
 	        	
 	            gc.setFill(bullet.getFill());
 	            gc.fillOval(bullet.getTranslateX(), bullet.getTranslateY(), bullet.getBulletSize(), bullet.getBulletSize());
-	            System.out.println("render");
+	          
 	        }
 	    }
 
