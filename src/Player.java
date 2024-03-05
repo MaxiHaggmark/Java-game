@@ -81,11 +81,11 @@ public class Player {
 	}
 
 	public Image getSprite() {
-		return sprite;
+		return spriteDefault;
 	}
 
 	public void setSprite(Image sprite) {
-		this.sprite = sprite;
+		this.spriteDefault = sprite;
 	}
 	public int getXLocation() {
 		return xLocation;
