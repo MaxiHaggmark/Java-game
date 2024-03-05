@@ -20,10 +20,10 @@ public class Main extends Application {
 		primaryStage.setHeight(939);
 
 		Player player = new Player(25, 50, 5, 100, 100);
-		Location location = new Location(player);
+		 WaveHandler waveHandler = new WaveHandler(2);
+		Location location = new Location(player, waveHandler);
 
-//	        WaveHandler wHandler = new WaveHandler;
-//	        
+        
 
 		HBox mainContent = new HBox(location);
 

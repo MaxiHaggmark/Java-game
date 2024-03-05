@@ -13,24 +13,26 @@ public class Location extends Canvas {
     private int height = 900;
     private Player player;
     private Grunt grunt;
-    private List<Grunt> grunts = new ArrayList<>();
+ 
+private WaveHandler waveHandler;
 
-    public Location(Player player) {
+    public Location(Player player, WaveHandler waveHandler) {
         this.player = player; 
+        this.waveHandler = waveHandler;
         setWidth(width);
         setHeight(height);
     
     }
 
     public void move(KeyCode keyPressed) {    // borde gå att skickas från main direkt till moveplayer
-   
+    	
         
         if (player.isMovementKey(keyPressed)) {
             player.movePlayer(keyPressed);
             GraphicsContext gc = getGraphicsContext2D();
             
            
-            addGrunt(); // temporärt för att testa
+          waveHandler.spawnWave();
             
         }                       	          
     }
@@ -40,8 +42,7 @@ public class Location extends Canvas {
     	gc.clearRect(0, 0, getWidth(), getHeight());
     	
     	  drawGame(); 
-    	 
-        
+    	        
       
     }
 
@@ -65,18 +66,18 @@ public class Location extends Canvas {
     	player.getGun().updateBullets(); 
         player.getGun().renderBullets(gc);
         
-        for (Grunt grunt : grunts) {
+        for (Grunt grunt : waveHandler.grunts) {
             grunt.renderGrunt(gc);
         }
         
     }
 	
-	private void addGrunt() {
+//	private void addGrunt() {
        
-        Grunt grunt = new Grunt(10, 100, 1, Enemy.xSpawnPoints, Enemy.ySpawnPoints);
-        grunt.spawnYourself();
-        grunts.add(grunt);
-    }
+       // Grunt grunt = new Grunt(10, 100, 1, Enemy.xSpawnPoints, Enemy.ySpawnPoints);
+       // grunt.spawnYourself();
+     //   grunts.add(grunt);
+   // }
   
     
     

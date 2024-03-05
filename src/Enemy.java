@@ -20,8 +20,8 @@ public abstract class Enemy {
 		this.damage = damage;
 		this.health = health;
 		this.attackSpeed = attackSpeed;
-		 this.xSpawnPoints = xSpawnPoints;
-         this.ySpawnPoints = ySpawnPoints;
+		 Enemy.xSpawnPoints = xSpawnPoints;
+         Enemy.ySpawnPoints = ySpawnPoints;
 	}
 	
 	public abstract void attack(Player player);
