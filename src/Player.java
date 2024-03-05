@@ -6,9 +6,11 @@ public class Player {
 	private int damage;
 	private int health;
 	private int attackSpeed;
+	private int width = 50;
+	private int height = 50;
 	private int xLocation;
 	private int yLocation;
-	private int xTest; 
+	private int xTest;
 	private int yTest; // riktning och hastighet på skotten
 	private Weapon gun;
 	private Image spriteDefault;
@@ -26,6 +28,7 @@ public class Player {
 		spriteLeft = new Image("Images/cowboyspriteplaceholderleft.png", 75, 100, false, false);
 		gun = new Weapon();
 	}
+
 	public void Attack() {
 
 	}
@@ -34,43 +37,43 @@ public class Player {
 		gc.drawImage(spriteDefault, xLocation, yLocation);
 	}
 
-	  public void movePlayer(KeyCode keyPressed) {
-	    
-	          	            
-	         if (keyPressed.isArrowKey()) {           // hijacka din switch, ska fixa de snyggare eller flytta de. Behövde bara testa om de gick att skjuta åt olika håll
-	            switch (keyPressed) {
-	                case UP:
-	                    yLocation = yLocation - 10;
-	                    xTest = 0;
-	                    yTest = -7;		
-	                    System.out.println("klick");
-	                    spriteDefault = spriteRight;
-	                    break;
-	                case DOWN:
-	                    yLocation = yLocation + 10;
-	                    xTest = 0;
-	                    yTest = 7;
-	                    spriteDefault = spriteRight;
-	                    break;
-	                case LEFT:
-	                    xLocation = xLocation - 10;
-	                    xTest = -7;
-	                    yTest = 0;
-	                    spriteDefault = spriteLeft;
-	                    break;
-	                case RIGHT:
-	                    xLocation = xLocation + 10;
-	                    xTest = 7;
-	                    yTest = 0;
-	                    spriteDefault = spriteRight;
-	                    break;
-	                default:
-	                    break;
-	            }
-	            
-	            gun.attack(xLocation, yLocation, xTest, yTest);
-	        }
-	        }
+	public void movePlayer(KeyCode keyPressed) {
+
+		if (keyPressed.isArrowKey()) { // hijacka din switch, ska fixa de snyggare eller flytta de. Behövde bara testa
+										// om de gick att skjuta åt olika håll
+			switch (keyPressed) {
+			case UP:
+				yLocation = yLocation - 10;
+				xTest = 0;
+				yTest = -7;
+				System.out.println("klick");
+				spriteDefault = spriteRight;
+				break;
+			case DOWN:
+				yLocation = yLocation + 10;
+				xTest = 0;
+				yTest = 7;
+				spriteDefault = spriteRight;
+				break;
+			case LEFT:
+				xLocation = xLocation - 10;
+				xTest = -7;
+				yTest = 0;
+				spriteDefault = spriteLeft;
+				break;
+			case RIGHT:
+				xLocation = xLocation + 10;
+				xTest = 7;
+				yTest = 0;
+				spriteDefault = spriteRight;
+				break;
+			default:
+				break;
+			}
+
+			gun.attack(xLocation, yLocation, xTest, yTest);
+		}
+	}
 
 	public boolean isMovementKey(KeyCode keyPressed) {
 		if (keyPressed.isArrowKey()) {
@@ -84,9 +87,14 @@ public class Player {
 		return spriteDefault;
 	}
 
+	public Image getSpriteRight() {
+		return spriteRight;
+	}
+
 	public void setSprite(Image sprite) {
 		this.spriteDefault = sprite;
 	}
+
 	public int getXLocation() {
 		return xLocation;
 	}
@@ -94,9 +102,19 @@ public class Player {
 	public int getYLocation() {
 		return yLocation;
 	}
-	
-	public Weapon getGun() {
-	return gun;
 
-}
+	public Weapon getGun() {
+		return gun;
+
 	}
+
+	public int getWidth() {
+		return width;
+	}
+
+	public int getHeight() {
+		return height;
+	}
+	
+	
+}

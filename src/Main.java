@@ -42,7 +42,7 @@ public class Main extends Application {
 	        @Override
 	        public void handle(long now) {
 	         
-	            location.update(); 
+	            location.update(System.currentTimeMillis()); 
 	        }
 	    };
 
