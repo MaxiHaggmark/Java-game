@@ -8,6 +8,8 @@ public class Player {
 	private int attackSpeed;
 	private int xLocation;
 	private int yLocation;
+	private int xTest; 
+	private int yTest; // riktning och hastighet på skotten
 	private Weapon gun;
 	private Image sprite;
 
@@ -18,8 +20,8 @@ public class Player {
 		this.xLocation = xLocation;
 		this.yLocation = yLocation;
 		sprite = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
+		gun = new Weapon();
 	}
-
 	public void Attack() {
 
 	}
@@ -28,25 +30,40 @@ public class Player {
 		gc.drawImage(sprite, xLocation, yLocation);
 	}
 
-	public void movePlayer(KeyCode keyPressed) {
-		switch (keyPressed) {
-		case UP:
-			yLocation = yLocation - 10;
-			break;
-		case DOWN:
-			yLocation = yLocation + 10;
-			break;
-		case LEFT:
-			xLocation = xLocation - 10;
-			break;
-		case RIGHT:
-			xLocation = xLocation + 10;
-			break;
-		default:
-			break;
-		}
-
-	}
+	  public void movePlayer(KeyCode keyPressed) {
+	    
+	          	            
+	         if (keyPressed.isArrowKey()) {           // hijacka din switch, ska fixa de snyggare eller flytta de. Behövde bara testa om de gick att skjuta åt olika håll
+	            // Handle arrow key movements
+	            switch (keyPressed) {
+	                case UP:
+	                    yLocation = yLocation - 10;
+	                    xTest = 0;
+	                    yTest = -7;		
+	                    System.out.println("klick");
+	                    break;
+	                case DOWN:
+	                    yLocation = yLocation + 10;
+	                    xTest = 0;
+	                    yTest = 7;	
+	                    break;
+	                case LEFT:
+	                    xLocation = xLocation - 10;
+	                    xTest = -7;
+	                    yTest = 0;	
+	                    break;
+	                case RIGHT:
+	                    xLocation = xLocation + 10;
+	                    xTest = 7;
+	                    yTest = 0;	
+	                    break;
+	                default:
+	                    break;
+	            }
+	            
+	            gun.attack(xLocation, yLocation, xTest, yTest);
+	        }
+	        }
 
 	public boolean isMovementKey(KeyCode keyPressed) {
 		if (keyPressed.isArrowKey()) {
@@ -68,6 +85,8 @@ public class Player {
 		return yLocation;
 	}
 	
-	
+	public Weapon getGun() {
+	return gun;
 
 }
+	}

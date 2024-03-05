@@ -5,6 +5,7 @@ import javafx.scene.*;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.animation.AnimationTimer;
 
 public class Main extends Application {
 
@@ -30,13 +31,24 @@ public class Main extends Application {
 		
 		scene.setOnKeyPressed(event -> {
 			KeyCode keyPressed = event.getCode();
-			location.update(player, keyPressed);
+			location.move(keyPressed);
 		});
 		
 		primaryStage.setScene(scene);
 		primaryStage.show();
 
 
+		AnimationTimer gameLoop = new AnimationTimer() {
+	        @Override
+	        public void handle(long now) {
+	         
+	            location.update(); 
+	        }
+	    };
+
+	    gameLoop.start(); 
 	}
+	
+
 
 }

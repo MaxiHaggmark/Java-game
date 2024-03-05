@@ -4,7 +4,7 @@ import javafx.scene.shape.Circle;
 
 public class Bullet extends Circle{
 
-	   private static int bulletSize = 50;
+	   private static int bulletSize = 20;
 	    private static Color bulletColor = Color.RED;
 
 	    private int dirX;
@@ -16,12 +16,16 @@ public class Bullet extends Circle{
         setTranslateY(spawnY);
         this.dirX = dirX;
         this.dirY = dirY;	
-    	System.out.println("hej");
+    	System.out.println("till bullet");
 	}
 
 	  public void update() {
 	        setTranslateX(getTranslateX() + dirX);
 	        setTranslateY(getTranslateY() + dirY);
 	    }
+	  
+	  public int getBulletSize(){
+		  return bulletSize;
+	  }
 	
 }
