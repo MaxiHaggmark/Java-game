@@ -11,7 +11,9 @@ public class Player {
 	private int xTest; 
 	private int yTest; // riktning och hastighet på skotten
 	private Weapon gun;
-	private Image sprite;
+	private Image spriteDefault;
+	private Image spriteRight;
+	private Image spriteLeft;
 
 	public Player(int damage, int health, int attackSpeed, int xLocation, int yLocation) {
 		this.damage = damage;
@@ -19,7 +21,9 @@ public class Player {
 		this.attackSpeed = attackSpeed;
 		this.xLocation = xLocation;
 		this.yLocation = yLocation;
-		sprite = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
+		spriteDefault = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
+		spriteRight = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
+		spriteLeft = new Image("Images/cowboyspriteplaceholderleft.png", 75, 100, false, false);
 		gun = new Weapon();
 	}
 	public void Attack() {
@@ -27,35 +31,38 @@ public class Player {
 	}
 
 	public void drawYourself(GraphicsContext gc) {
-		gc.drawImage(sprite, xLocation, yLocation);
+		gc.drawImage(spriteDefault, xLocation, yLocation);
 	}
 
 	  public void movePlayer(KeyCode keyPressed) {
 	    
 	          	            
 	         if (keyPressed.isArrowKey()) {           // hijacka din switch, ska fixa de snyggare eller flytta de. Behövde bara testa om de gick att skjuta åt olika håll
-	            // Handle arrow key movements
 	            switch (keyPressed) {
 	                case UP:
 	                    yLocation = yLocation - 10;
 	                    xTest = 0;
 	                    yTest = -7;		
 	                    System.out.println("klick");
+	                    spriteDefault = spriteRight;
 	                    break;
 	                case DOWN:
 	                    yLocation = yLocation + 10;
 	                    xTest = 0;
-	                    yTest = 7;	
+	                    yTest = 7;
+	                    spriteDefault = spriteRight;
 	                    break;
 	                case LEFT:
 	                    xLocation = xLocation - 10;
 	                    xTest = -7;
-	                    yTest = 0;	
+	                    yTest = 0;
+	                    spriteDefault = spriteLeft;
 	                    break;
 	                case RIGHT:
 	                    xLocation = xLocation + 10;
 	                    xTest = 7;
-	                    yTest = 0;	
+	                    yTest = 0;
+	                    spriteDefault = spriteRight;
 	                    break;
 	                default:
 	                    break;
@@ -77,6 +84,9 @@ public class Player {
 		return sprite;
 	}
 
+	public void setSprite(Image sprite) {
+		this.sprite = sprite;
+	}
 	public int getXLocation() {
 		return xLocation;
 	}
