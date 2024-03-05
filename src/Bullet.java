@@ -4,8 +4,8 @@ import javafx.scene.shape.Circle;
 
 public class Bullet extends Circle{
 
-	   private static int bulletSize = 20;
-	    private static Color bulletColor = Color.RED;
+	   private static int bulletSize = 10;
+	    private static Color bulletColor = Color.BLACK;
 
 	    private int dirX;
 	    private int dirY;
