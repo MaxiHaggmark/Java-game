@@ -24,7 +24,7 @@ public class Weapon{
 	public void attack(int spawnX, int spawnY, int dirX, int dirY) {
 		  long currentTime = System.currentTimeMillis(); 
 	        if (currentTime - startShotCooldown >= Shotcooldown) {
-    Bullet bullet = new Bullet(spawnX, spawnY, dirX, dirY);
+    Bullet bullet = new Bullet(spawnX, spawnY + 45, dirX, dirY);
     System.out.println("till attack");
     bullets.add(bullet);
     startShotCooldown = currentTime;
