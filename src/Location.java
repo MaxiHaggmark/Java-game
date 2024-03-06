@@ -47,13 +47,16 @@ public class Location extends Canvas {
 		gc.clearRect(0, 0, getWidth(), getHeight());
 
 		drawGame(System.currentTimeMillis());
-		if (cHandler.isColliding(player.getHitBox(), heart.getHitBox())) {
-			heart.getPower(player);
-			heart.changeSprite(player);
-			if (cHandler.getSpritesToRemove() != null) {
-				cHandler.addSpritesToRemove(heart.getHeartSprite());
-				cHandler.clearSprites();
-			}
+		
+		if(!cHandler.isColliding(player.getHitBox(), heart.getHitBox())) {
+			return;
+		}
+		System.out.println("Colliding!");
+		heart.getPower(player);
+		heart.changeSprite(player);
+		if (cHandler.getSpritesToRemove() != null) {
+			cHandler.addSpritesToRemove(heart.getHeartSprite());
+			cHandler.clearSprites();
 		}
 
 	}
@@ -89,10 +92,10 @@ public class Location extends Canvas {
 			heart.drawYourself(gc);
 		}
 
-		if (pUPSpawned && currentTime - lastPUPSpawn >= 10000) {
+		if (pUPSpawned && currentTime - lastPUPSpawn >= 15000) {
 			pUPSpawned = false;
 		}
-		if (!pUPSpawned && currentTime - lastPUPSpawn >= 10000) {
+		if (!pUPSpawned && currentTime - lastPUPSpawn >= 15000) {
 			lastPUPSpawn = System.currentTimeMillis();
 			pUPSpawned = true;
 			heart = new HPUP();

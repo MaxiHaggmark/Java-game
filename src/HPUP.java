@@ -13,13 +13,12 @@ public class HPUP extends Powerup {
 	private int tempLocationY;
 	boolean collisionDetected = false;
 	private Rectangle hitBox;
-	private Image powerUpStatus;
 	private Timer timer = new Timer("Timer");
 
 	public HPUP() {
 		heartSprite = new Image("Images/heart.png", 50, 50, false, false);
-		hitBox = new Rectangle(tempLocationX, tempLocationY, 500, 500);
-		powerUpStatus = new Image("Images/cowboyspriteplaceholderpower.png", 75, 100, false, false);
+		hitBox = new Rectangle(tempLocationX, tempLocationY, 50, 50);
+		
 	}
 
 	public static int randomSpawnerX() {
@@ -43,7 +42,6 @@ public class HPUP extends Powerup {
 	public void drawYourself(GraphicsContext gc) {
 
 		gc.drawImage(heartSprite, tempLocationX, tempLocationY);
-
 //		if (collisionDetected = true)
 //			gc.setFill(Color.DARKGOLDENROD);
 //		gc.fillRect(tempLocationX, tempLocationY, 32, 32);
@@ -56,18 +54,18 @@ public class HPUP extends Powerup {
 	
 	
 	public void changeSprite(Player player) {
-		player.setSprite(powerUpStatus);
-		long delay = 10L;
+		player.setPoweredUp(true);
+		long delay = 2000L;
 	    TimerTask change = new TimerTask() {
 	        public void run() {
-	            player.setSprite(player.getSpriteRight());
+	    		player.setPoweredUp(false);
 	        }
 	};
     timer.schedule(change, delay);
 	}
 	
 	public Rectangle getHitBox() {
-		return hitBox;
+		return new Rectangle(tempLocationX, tempLocationY, 50, 50);
 	}
 
 	public Image getHeartSprite() {

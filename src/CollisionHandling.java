@@ -9,14 +9,14 @@ public class CollisionHandling {
 	private ArrayList<Image> spritesToRemove;
 
 	public boolean isColliding(Rectangle hitBox1, Rectangle hitBox2) {
-		System.out.println("Hej");
+
+		
 		if (hitBox1.intersects(hitBox2.sceneToLocal(hitBox2.localToScene(hitBox2.getBoundsInLocal())))) {
-			System.out.println("Hej");
 			return true;
 
-		} else {
-			return false;
 		}
+
+		return false;
 	}
 
 	public void addSpritesToRemove(Image image) {
@@ -32,6 +32,5 @@ public class CollisionHandling {
 	public ArrayList<Image> getSpritesToRemove() {
 		return spritesToRemove;
 	}
-	
 
 }

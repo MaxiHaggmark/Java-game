@@ -1,6 +1,7 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class Player {
@@ -18,6 +19,8 @@ public class Player {
 	private Image spriteRight;
 	private Image spriteLeft;
 	private Rectangle hitBox;
+	private boolean poweredUp;
+	private Image powerUpStatus;
 
 	public Player(int damage, int health, int attackSpeed, int xLocation, int yLocation) {
 		this.damage = damage;
@@ -28,8 +31,9 @@ public class Player {
 		spriteDefault = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
 		spriteRight = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
 		spriteLeft = new Image("Images/cowboyspriteplaceholderleft.png", 75, 100, false, false);
+		powerUpStatus = new Image("Images/cowboyspriteplaceholderpower.png", 75, 100, false, false);
 		gun = new Weapon();
-		hitBox = new Rectangle(xLocation, yLocation, 500, 500);
+		hitBox = new Rectangle(xLocation, yLocation, 75, 100);
 	}
 
 	public void Attack() {
@@ -38,55 +42,49 @@ public class Player {
 
 	public void drawYourself(GraphicsContext gc) {
 		gc.drawImage(spriteDefault, xLocation, yLocation);
+			
 	}
 
+	public void movePlayer(KeyCode keyPressed) {
+		if (!keyPressed.isArrowKey()) {
+			return;
+		}
 
-	  public void movePlayer(KeyCode keyPressed) {
-	    
-	          	            
-	         if (keyPressed.isArrowKey()) {           // hijacka din switch, ska fixa de snyggare eller flytta de. Behövde bara testa om de gick att skjuta åt olika håll
-	            switch (keyPressed) {
-	                case UP:
-	                    yLocation = yLocation - 10;
-	                    xTest = 0;
-	                    yTest = -7;		
-	                    System.out.println("klick");
-	                    spriteDefault = spriteRight;
-	                    break;
-	                case DOWN:
-	                    yLocation = yLocation + 10;
-	                    xTest = 0;
-	                    yTest = 7;
-	                    spriteDefault = spriteRight;
-	                    break;
-	                case LEFT:
-	                    xLocation = xLocation - 10;
-	                    xTest = -7;
-	                    yTest = 0;
-	                    spriteDefault = spriteLeft;
-	                    break;
-	                case RIGHT:
-	                    xLocation = xLocation + 10;
-	                    xTest = 7;
-	                    yTest = 0;
-	                    spriteDefault = spriteRight;
-	                    
-	                    break;
-	                default:
-	                    break;
-	            }
-	            
-	            gun.attack(xLocation, yLocation, xTest, yTest);
-	        }
-	        }
+		switch (keyPressed) {
+		case UP:
+			if (!poweredUp) 
+			yLocation = yLocation - 20;
+			xTest = 0;
+			yTest = -7;
+			break;
+		case DOWN:
+			yLocation = yLocation + 20;
+			xTest = 0;
+			yTest = 7;
+			break;
+		case LEFT:
+			xLocation = xLocation - 20;
+			xTest = -7;
+			yTest = 0;
+			break;
+		case RIGHT:
+			xLocation = xLocation + 20;
+			xTest = 7;
+			yTest = 0;
+			break;
+		default:
+			break;
+		}
 
+		setDefaultSprite(keyPressed);
+		gun.attack(xLocation, yLocation, xTest, yTest);
+	}
 
 	public boolean isMovementKey(KeyCode keyPressed) {
 		if (keyPressed.isArrowKey()) {
 			return true;
-		} else {
-			return false;
 		}
+			return false;
 	}
 
 	public Image getSprite() {
@@ -121,9 +119,9 @@ public class Player {
 	public int getHeight() {
 		return height;
 	}
-	
+
 	public Rectangle getHitBox() {
-		return hitBox;
+		return new Rectangle(xLocation, yLocation, 75, 100);
 	}
 
 	public int getHealth() {
@@ -134,6 +132,31 @@ public class Player {
 		this.health = health;
 	}
 	
-	
-	
+
+	public boolean isPoweredUp() {
+		return poweredUp;
+	}
+
+	public void setPoweredUp(boolean poweredUp) {
+		this.poweredUp = poweredUp;
+	}
+
+	public void setDefaultSprite(KeyCode keypressed) {
+		switch (keypressed) {
+		case UP:
+			spriteDefault = poweredUp ? powerUpStatus : spriteRight;
+			break;
+		case DOWN:
+			spriteDefault = poweredUp ? powerUpStatus : spriteRight;
+			break;
+		case LEFT:
+			spriteDefault = poweredUp ? powerUpStatus : spriteLeft;
+			break;
+		case RIGHT:
+			spriteDefault = poweredUp ? powerUpStatus : spriteRight;
+			break;
+		default:
+			break;
+		}	
+	}
 }
