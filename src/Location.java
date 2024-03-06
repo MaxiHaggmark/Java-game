@@ -66,8 +66,17 @@ private WaveHandler waveHandler;
     	player.getGun().updateBullets(); 
         player.getGun().renderBullets(gc);
         
-        for (Grunt grunt : waveHandler.grunts) {
-            grunt.renderGrunt(gc);
+        if (this.grunt != null) {
+        	 grunt.getGun().updateBullets(); 
+             grunt.getGun().renderBullets(gc);
+             grunt.attack();
+        } else {
+            
+        }
+       
+        
+        for (Enemy enemies : waveHandler.enemies) {
+            enemies.render(gc);
         }
         
     }
