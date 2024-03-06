@@ -18,12 +18,14 @@ public class Location extends Canvas {
 	private HPUP heart;
 	private Grunt grunt;
 	private long lastShot;
+	private CollisionHandling cHandler;
 
 	private WaveHandler waveHandler;
 
 	public Location(Player player, WaveHandler waveHandler) {
 		this.player = player;
 		this.waveHandler = waveHandler;
+		cHandler = new CollisionHandling();
 		setWidth(width);
 		setHeight(height);
 		heart = new HPUP();
@@ -36,8 +38,6 @@ public class Location extends Canvas {
 			player.movePlayer(keyPressed);
 			GraphicsContext gc = getGraphicsContext2D();
 
-			
-
 		}
 	}
 
@@ -47,6 +47,14 @@ public class Location extends Canvas {
 		gc.clearRect(0, 0, getWidth(), getHeight());
 
 		drawGame(System.currentTimeMillis());
+		if (cHandler.isColliding(player.getHitBox(), heart.getHitBox())) {
+			heart.getPower(player);
+			heart.changeSprite(player);
+			if (cHandler.getSpritesToRemove() != null) {
+				cHandler.addSpritesToRemove(heart.getHeartSprite());
+				cHandler.clearSprites();
+			}
+		}
 
 	}
 
@@ -70,9 +78,9 @@ public class Location extends Canvas {
 
 		for (Grunt enemies : waveHandler.enemies) {
 //			if (currentTime - lastShot >= 1000) {
-				enemies.getGun().updateBullets();
-				enemies.getGun().renderBullets(gc);
-				lastShot = System.currentTimeMillis();
+			enemies.getGun().updateBullets();
+			enemies.getGun().renderBullets(gc);
+			lastShot = System.currentTimeMillis();
 //			}
 		}
 

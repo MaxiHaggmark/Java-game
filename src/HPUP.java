@@ -1,17 +1,25 @@
 import java.util.Random;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 public class HPUP extends Powerup {
 	private Image heartSprite;
 	private int tempLocationX;
 	private int tempLocationY;
 	boolean collisionDetected = false;
+	private Rectangle hitBox;
+	private Image powerUpStatus;
+	private Timer timer = new Timer("Timer");
 
 	public HPUP() {
 		heartSprite = new Image("Images/heart.png", 50, 50, false, false);
+		hitBox = new Rectangle(tempLocationX, tempLocationY, 500, 500);
+		powerUpStatus = new Image("Images/cowboyspriteplaceholderpower.png", 75, 100, false, false);
 	}
 
 	public static int randomSpawnerX() {
@@ -41,20 +49,30 @@ public class HPUP extends Powerup {
 //		gc.fillRect(tempLocationX, tempLocationY, 32, 32);
 
 	}
-
-	public void checkBounds(Player player) {
-
-		double playerRightX = player.getXLocation() + player.getWidth();
-		double playerBottomY = player.getYLocation() + player.getHeight();
-		double heartRightX = tempLocationX + heartSprite.getWidth();
-		double heartBottomY = tempLocationY + heartSprite.getHeight();
-
-		if (player.getXLocation() < heartRightX && playerRightX > tempLocationX && player.getYLocation() < heartBottomY
-				&& playerBottomY > tempLocationY) {
-			collisionDetected = true;
-		} else {
-			collisionDetected = false;
-		}
+	
+	public void getPower(Player player) {
+		player.setHealth(player.getHealth() + 10);
 	}
+	
+	
+	public void changeSprite(Player player) {
+		player.setSprite(powerUpStatus);
+		long delay = 10L;
+	    TimerTask change = new TimerTask() {
+	        public void run() {
+	            player.setSprite(player.getSpriteRight());
+	        }
+	};
+    timer.schedule(change, delay);
+	}
+	
+	public Rectangle getHitBox() {
+		return hitBox;
+	}
+
+	public Image getHeartSprite() {
+		return heartSprite;
+	}
+	
 
 }

@@ -1,6 +1,7 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.shape.Rectangle;
 
 public class Player {
 	private int damage;
@@ -16,6 +17,7 @@ public class Player {
 	private Image spriteDefault;
 	private Image spriteRight;
 	private Image spriteLeft;
+	private Rectangle hitBox;
 
 	public Player(int damage, int health, int attackSpeed, int xLocation, int yLocation) {
 		this.damage = damage;
@@ -27,6 +29,7 @@ public class Player {
 		spriteRight = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
 		spriteLeft = new Image("Images/cowboyspriteplaceholderleft.png", 75, 100, false, false);
 		gun = new Weapon();
+		hitBox = new Rectangle(xLocation, yLocation, 500, 500);
 	}
 
 	public void Attack() {
@@ -118,6 +121,19 @@ public class Player {
 	public int getHeight() {
 		return height;
 	}
+	
+	public Rectangle getHitBox() {
+		return hitBox;
+	}
+
+	public int getHealth() {
+		return health;
+	}
+
+	public void setHealth(int health) {
+		this.health = health;
+	}
+	
 	
 	
 }

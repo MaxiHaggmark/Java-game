@@ -4,6 +4,7 @@ import java.util.Random;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
@@ -14,10 +15,12 @@ public class Grunt extends Enemy {
 	private int testy = 0;
 	private boolean shotIsShot = false;
 	private long lastShot = 0;
+	private Image gruntSprite;
 
 	public Grunt(int damage, int health, int attackSpeed) {
 		super(damage, health, attackSpeed);
 		gun = new Weapon();
+		gruntSprite = new Image("Images/grunt.png", 75, 100, false, false);
 
 	}
 
@@ -69,8 +72,9 @@ public class Grunt extends Enemy {
 
 	@Override
 	public void render(GraphicsContext gc) {
-		gc.setFill(Color.BLACK);
-		gc.fillRect(xLocation, yLocation, 25, 25);
+		gc.drawImage(gruntSprite, xLocation, yLocation);		
+//		gc.setFill(Color.BLACK);
+//		gc.fillRect(xLocation, yLocation, 25, 25);
 
 	}
 

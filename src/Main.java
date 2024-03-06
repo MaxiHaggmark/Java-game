@@ -41,8 +41,7 @@ public class Main extends Application {
 		AnimationTimer gameLoop = new AnimationTimer() {
 	        @Override
 	        public void handle(long now) {
-	         
-	            location.update(); 
+	            location.update();
 	        }
 	    };
 
