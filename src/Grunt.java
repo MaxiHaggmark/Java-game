@@ -10,65 +10,74 @@ import javafx.util.Duration;
 public class Grunt extends Enemy {
 
 	private Weapon gun;
-	private Player player;
 	private int testx = 10;
 	private int testy = 0;
+	private boolean shotIsShot = false;
+	private long lastShot = 0;
 
-	public Grunt(int damage, int health, int attackSpeed, List<Integer> xSpawnPoints, List<Integer> ySpawnPoints, Player player) {
-		super(damage, health, attackSpeed, xSpawnPoints, ySpawnPoints);
-		 this.player = player;
+	public Grunt(int damage, int health, int attackSpeed) {
+		super(damage, health, attackSpeed);
 		gun = new Weapon();
-		
-		
+
 	}
 
-	//@Override
-	public void attack() {
-		Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(2), ev -> {
-	      
-		
-			int dirX = 10 ;
-            int dirY = 0;
-            gun.attack(xLocation, yLocation, dirX, dirY);
-	        
-			
-	    }));
-	    timeline.setCycleCount(Timeline.INDEFINITE);
-	    timeline.play();
-		
+	// @Override
+	public void attack(Player player, int xDirection, int yDirection) {
+//		Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(2), ev -> {
+//
+//
+//		}));
+//		timeline.setCycleCount(Timeline.INDEFINITE);
+//		timeline.play();
+
+		if (shotIsShot && System.currentTimeMillis() - lastShot >= 1000) {
+			shotIsShot = false;
+		}
+		if (!shotIsShot && System.currentTimeMillis() - lastShot >= 1000) {
+			lastShot = System.currentTimeMillis();
+			shotIsShot = true;
+//			int dirX = player.getXLocation();
+//			int dirY = player.getYLocation();
+			if (player.getXLocation() <= 700) {
+				gun.attack(xLocation, yLocation, xDirection /-75, yDirection / 75);
+			} else if (player.getYLocation() <= 450) {
+				gun.attack(xLocation, yLocation, xDirection / 75, yDirection / -75);
+			} else if (player.getXLocation() <= 700 && player.getYLocation() <= 450) {
+				gun.attack(xLocation, yLocation, xDirection / -75, yDirection / -75);
+			} else {
+			gun.attack(xLocation, yLocation, xDirection / 75, yDirection / 75);
+			}
+		}
+
+	}
+	public static int randomSpawnerX() {
+		int randX = new Random().nextInt(1330 - 75) + 75;
+		return randX;
 	}
 
+	public static int randomSpawnerY() {
+		int randY = new Random().nextInt(830 - 75) + 75;
+		return randY;
+	}
+	
 	@Override
 	public void spawnYourself() {
+		xLocation = randomSpawnerX();
+		yLocation = randomSpawnerY();
 
-             
-             Random random = new Random();
-             int index = random.nextInt(xSpawnPoints.size());
-
-
-           
-             xLocation = xSpawnPoints.get(index);
-             yLocation = ySpawnPoints.get(index);
-             
-      
 	}
+
 	@Override
-	 public void render(GraphicsContext gc) {
-		  gc.setFill(Color.BLACK);
-	        gc.fillRect(xLocation, yLocation, 25, 25);
-	        
-	    }
+	public void render(GraphicsContext gc) {
+		gc.setFill(Color.BLACK);
+		gc.fillRect(xLocation, yLocation, 25, 25);
+
+	}
 
 	public Weapon getGun() {
 		return gun;
 	}
 	
-	public void setPlayer(Player player) {
-	    this.player = player;
 
-	}
 
-	
-	
-	 
 }

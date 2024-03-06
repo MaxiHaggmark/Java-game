@@ -10,9 +10,6 @@ public abstract class Enemy {
 	private int health;
 	private int attackSpeed;
 	private Player player;
-	
-	static List<Integer> xSpawnPoints = Arrays.asList(100, 200, 300, 400, 900);
-	static List<Integer> ySpawnPoints = Arrays.asList(100, 200, 300, 400, 500);
 	//private ArrayList<Integer> xSpawnPoints;
 		//private ArrayList<Integer> ySpawnPoints;
 	
@@ -21,12 +18,10 @@ public abstract class Enemy {
 	
 	
 	
-	public Enemy(int damage, int health, int attackSpeed, List<Integer> xSpawnPoints, List<Integer> ySpawnPoints) {
+	public Enemy(int damage, int health, int attackSpeed) {
 		this.damage = damage;
 		this.health = health;
 		this.attackSpeed = attackSpeed;
-		 Enemy.xSpawnPoints = xSpawnPoints;
-         Enemy.ySpawnPoints = ySpawnPoints;
 	}
 	
 	//public abstract void attack(Player player);
