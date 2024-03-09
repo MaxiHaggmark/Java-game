@@ -16,6 +16,7 @@ public class Location extends Canvas {
 	private long lastPUPSpawn;
 	private boolean pUPSpawned = false;
 	private HPUP heart;
+	private Deagle deagle;
 	private Grunt grunt;
 	private long lastShot;
 	private CollisionHandling cHandler;
@@ -29,6 +30,7 @@ public class Location extends Canvas {
 		setWidth(width);
 		setHeight(height);
 		heart = new HPUP();
+		deagle = new Deagle();
 
 	}
 
@@ -45,23 +47,13 @@ public class Location extends Canvas {
 							// till ett separat paket så fäljer vi kravspecce
 		GraphicsContext gc = getGraphicsContext2D();
 		gc.clearRect(0, 0, getWidth(), getHeight());
-
-		drawGame(System.currentTimeMillis());
-		
-		if(!cHandler.isColliding(player.getHitBox(), heart.getHitBox())) {
-			return;
-		}
-		System.out.println("Colliding!");
-		heart.getPower(player);
-		heart.changeSprite(player);
-		if (cHandler.getSpritesToRemove() != null) {
-			cHandler.addSpritesToRemove(heart.getHeartSprite());
-			cHandler.clearSprites();
-		}
+		drawGame();
+		checkCollision();
+		enemiesAndPowerups(System.currentTimeMillis(), gc);
 
 	}
 
-	public void drawGame(long currentTime) {
+	public void drawGame() {
 		GraphicsContext gc = getGraphicsContext2D();
 
 		gc.setFill(Color.DARKGOLDENROD);
@@ -76,6 +68,7 @@ public class Location extends Canvas {
 		gc.strokeRect(35, 35, width - 70, height - 70);
 
 		player.drawYourself(gc);
+		player.heartBar(gc);
 		player.getGun().updateBullets();
 		player.getGun().renderBullets(gc);
 
@@ -85,22 +78,6 @@ public class Location extends Canvas {
 			enemies.getGun().renderBullets(gc);
 			lastShot = System.currentTimeMillis();
 //			}
-		}
-
-		if (heart != null) {
-//			heart.checkBounds(player);
-			heart.drawYourself(gc);
-		}
-
-		if (pUPSpawned && currentTime - lastPUPSpawn >= 15000) {
-			pUPSpawned = false;
-		}
-		if (!pUPSpawned && currentTime - lastPUPSpawn >= 15000) {
-			lastPUPSpawn = System.currentTimeMillis();
-			pUPSpawned = true;
-			heart = new HPUP();
-			heart.spawnYourself(gc);
-			waveHandler.spawnWave();
 		}
 
 		for (Enemy enemies : waveHandler.enemies) {
@@ -113,6 +90,42 @@ public class Location extends Canvas {
 			}
 		}
 
+	}
+
+	public void checkCollision() {
+		if (cHandler.isColliding(player.getHitBox(), heart.getHitBox()) && !heart.isPickedUp()) {
+			heart.getPower(player);
+			heart.changeSprite(player);
+			heart.setPickedUp(true);
+		}
+		if (cHandler.isColliding(player.getHitBox(), deagle.getHitBox()) && !deagle.isPickedUp()) {
+			deagle.getPower(player);
+			deagle.changeSprite(player);
+			deagle.setPickedUp(true);
+		}
+
+	}
+
+	public void enemiesAndPowerups(long currentTime, GraphicsContext gc) {
+		if (heart != null && !heart.isPickedUp()) {
+			heart.drawYourself(gc);
+		}
+		if (deagle != null && !deagle.isPickedUp()) {
+			deagle.drawYourself(gc);
+		}
+
+		if (pUPSpawned && currentTime - lastPUPSpawn >= 15000) {
+			pUPSpawned = false;
+		}
+		if (!pUPSpawned && currentTime - lastPUPSpawn >= 15000) {
+			lastPUPSpawn = System.currentTimeMillis();
+			pUPSpawned = true;
+			heart = new HPUP();
+			deagle = new Deagle();
+			heart.spawnYourself(gc);
+			deagle.spawnYourself(gc);
+			waveHandler.spawnWave();
+		}
 	}
 
 //	private void addGrunt() {

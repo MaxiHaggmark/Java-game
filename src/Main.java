@@ -19,7 +19,7 @@ public class Main extends Application {
 		primaryStage.setWidth(1400);
 		primaryStage.setHeight(900);
 
-		Player player = new Player(25, 50, 5, 100, 100);
+		Player player = new Player(25, 3, 5, 100, 100);
 		 WaveHandler waveHandler = new WaveHandler(2);
 		Location location = new Location(player, waveHandler);
 

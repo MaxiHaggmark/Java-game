@@ -21,6 +21,8 @@ public class Player {
 	private Rectangle hitBox;
 	private boolean poweredUp;
 	private Image powerUpStatus;
+	private Image powerUpStatusRight;
+	private Image hearts;
 
 	public Player(int damage, int health, int attackSpeed, int xLocation, int yLocation) {
 		this.damage = damage;
@@ -32,6 +34,9 @@ public class Player {
 		spriteRight = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
 		spriteLeft = new Image("Images/cowboyspriteplaceholderleft.png", 75, 100, false, false);
 		powerUpStatus = new Image("Images/cowboyspriteplaceholderpower.png", 75, 100, false, false);
+		powerUpStatusRight = new Image("Images/cowboyspriteplaceholderpowerright.png", 75, 100, false, false);
+		hearts = new Image("Images/heart.png", 30, 30, false, false);
+
 		gun = new Weapon();
 		hitBox = new Rectangle(xLocation, yLocation, 75, 100);
 	}
@@ -43,6 +48,12 @@ public class Player {
 	public void drawYourself(GraphicsContext gc) {
 		gc.drawImage(spriteDefault, xLocation, yLocation);
 			
+	}
+	
+	public void heartBar(GraphicsContext gc) {
+		for (int i = 0; i < health; i++) {
+			gc.drawImage(hearts, i * 40 + 25, 0);
+		}
 	}
 
 	public void movePlayer(KeyCode keyPressed) {
@@ -80,11 +91,39 @@ public class Player {
 		gun.attack(xLocation, yLocation, xTest, yTest);
 	}
 
+
+	public void setDefaultSprite(KeyCode keypressed) {
+		switch (keypressed) {
+		case UP:
+			spriteDefault = poweredUp ? powerUpStatusRight : spriteRight;
+			break;
+		case DOWN:
+			spriteDefault = poweredUp ? powerUpStatusRight : spriteRight;
+			break;
+		case LEFT:
+			spriteDefault = poweredUp ? powerUpStatus : spriteLeft;
+			break;
+		case RIGHT:
+			spriteDefault = poweredUp ? powerUpStatusRight : spriteRight;
+			break;
+		default:
+			break;
+		}	
+	}
+	
 	public boolean isMovementKey(KeyCode keyPressed) {
 		if (keyPressed.isArrowKey()) {
 			return true;
 		}
 			return false;
+	}
+
+	public int getDamage() {
+		return damage;
+	}
+
+	public void setDamage(int damage) {
+		this.damage = damage;
 	}
 
 	public Image getSprite() {
@@ -141,22 +180,4 @@ public class Player {
 		this.poweredUp = poweredUp;
 	}
 
-	public void setDefaultSprite(KeyCode keypressed) {
-		switch (keypressed) {
-		case UP:
-			spriteDefault = poweredUp ? powerUpStatus : spriteRight;
-			break;
-		case DOWN:
-			spriteDefault = poweredUp ? powerUpStatus : spriteRight;
-			break;
-		case LEFT:
-			spriteDefault = poweredUp ? powerUpStatus : spriteLeft;
-			break;
-		case RIGHT:
-			spriteDefault = poweredUp ? powerUpStatus : spriteRight;
-			break;
-		default:
-			break;
-		}	
-	}
 }

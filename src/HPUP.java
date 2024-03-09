@@ -14,6 +14,7 @@ public class HPUP extends Powerup {
 	boolean collisionDetected = false;
 	private Rectangle hitBox;
 	private Timer timer = new Timer("Timer");
+	private boolean pickedUp;
 
 	public HPUP() {
 		heartSprite = new Image("Images/heart.png", 50, 50, false, false);
@@ -49,7 +50,7 @@ public class HPUP extends Powerup {
 	}
 	
 	public void getPower(Player player) {
-		player.setHealth(player.getHealth() + 10);
+		player.setHealth(player.getHealth() + 1);
 	}
 	
 	
@@ -71,6 +72,21 @@ public class HPUP extends Powerup {
 	public Image getHeartSprite() {
 		return heartSprite;
 	}
+
+	public void setHeartSprite(Image heartSprite) {
+		this.heartSprite = heartSprite;
+	}
+
+	public boolean isPickedUp() {
+		return pickedUp;
+	}
+
+	public void setPickedUp(boolean pickedUp) {
+		this.pickedUp = pickedUp;
+	}
+	
+	
+	
 	
 
 }
