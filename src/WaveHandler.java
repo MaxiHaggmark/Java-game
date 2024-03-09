@@ -3,7 +3,8 @@ import java.util.List;
 
 public class WaveHandler {
 	
-	 public List<Grunt> enemies;   // de blev specifikt för grunts nu men vi får lösa fler enemies sen
+	public List<Enemy> enemies; 
+	 // de blev specifikt för grunts nu men vi får lösa fler enemies sen
 	private int enemiesPerWave;
 //	private Player player;
 	public WaveHandler(int enemiesPerWave) {
@@ -18,11 +19,17 @@ public class WaveHandler {
 	            Grunt grunt = new Grunt(10, 100, 1);
 	            grunt.spawnYourself();
 	            enemies.add(grunt);
+	            //if(enemiesPerWave > 3) {
+	            	Sheriff sheriff = new Sheriff(10, 100, 1);
+	            	sheriff.spawnYourself();
+	            	enemies.add(sheriff);
+	            		
+	          //  }
 	        }
 	 }
 	    
 
-	    public List<Grunt> getEnemies() {
+	    public List<Enemy> getEnemies() {
 	        return enemies;
 	    }
 }

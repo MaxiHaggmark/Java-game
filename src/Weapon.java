@@ -1,7 +1,7 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.paint.Color;
-
+import javafx.scene.shape.Rectangle;
 
 import java.util.ArrayList;
 
@@ -19,7 +19,7 @@ public class Weapon{
 	        bullets = new ArrayList<>();
 	    }
 	  
-	 
+
 	
 	public void attack(int spawnX, int spawnY, int dirX, int dirY) {
 	//	  long currentTime = System.currentTimeMillis(); 
@@ -34,7 +34,7 @@ public class Weapon{
 	
 	}
 
-	
+
 	
 	public List<Bullet> getBullets() {
 	        return bullets;

@@ -20,9 +20,15 @@ public class Location extends Canvas {
 	private Grunt grunt;
 	private long lastShot;
 	private CollisionHandling cHandler;
+	private Bullet bullet;
 
 	private WaveHandler waveHandler;
 
+	List<Bullet> bulletsToRemove = new ArrayList<>();
+	List<Enemy> enemiesToRemove = new ArrayList<>();
+	
+	
+	
 	public Location(Player player, WaveHandler waveHandler) {
 		this.player = player;
 		this.waveHandler = waveHandler;
@@ -72,10 +78,10 @@ public class Location extends Canvas {
 		player.getGun().updateBullets();
 		player.getGun().renderBullets(gc);
 
-		for (Grunt enemies : waveHandler.enemies) {
+		for (Enemy enemies : waveHandler.enemies) {
 //			if (currentTime - lastShot >= 1000) {
-			enemies.getGun().updateBullets();
-			enemies.getGun().renderBullets(gc);
+			Grunt.getGun().updateBullets();
+			Grunt.getGun().renderBullets(gc);
 			lastShot = System.currentTimeMillis();
 //			}
 		}
@@ -84,7 +90,7 @@ public class Location extends Canvas {
 			enemies.render(gc);
 		}
 
-		for (Grunt enemies : waveHandler.enemies) {
+		for (Enemy enemies : waveHandler.enemies) {
 			if (enemies != null) {
 				enemies.attack(player, player.getXLocation(), player.getYLocation());
 			}
@@ -103,6 +109,29 @@ public class Location extends Canvas {
 			deagle.changeSprite(player);
 			deagle.setPickedUp(true);
 		}
+		
+		// bullet-enemy collision, borde funka men gör inte de. är inte helt insatt i hur collisoner funkar
+		for (Bullet bullet : player.getGun().getBullets()) {
+		for (Enemy enemies : waveHandler.enemies) {
+			if (cHandler.isColliding(enemies.getHitBox(), bullet.getHitBox())) {
+				// lägger till de bullets o enemies som ska bort i en lista som rensas hela tiden
+				 bulletsToRemove.add(bullet);
+		            enemiesToRemove.add(enemies);
+		            System.out.println("Träff");
+		}
+		}
+		}
+		//enemy-player
+		for (Enemy enemies : waveHandler.enemies) {
+			if (cHandler.isColliding(enemies.getHitBox(), player.getHitBox())) {				
+		            enemiesToRemove.add(enemies);
+		            System.out.println("Träff");
+		}
+		}
+		
+		//rensar listorna, den här delen ska funka
+		player.getGun().getBullets().removeAll(bulletsToRemove);
+		waveHandler.getEnemies().removeAll(enemiesToRemove);
 
 	}
 

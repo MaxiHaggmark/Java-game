@@ -3,6 +3,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.shape.Rectangle;
 
 
 public abstract class Enemy {
@@ -16,7 +17,7 @@ public abstract class Enemy {
 	protected int xLocation;
 	protected int yLocation;
 	
-	
+
 	
 	public Enemy(int damage, int health, int attackSpeed) {
 		this.damage = damage;
@@ -51,5 +52,7 @@ public abstract class Enemy {
          this.yLocation = yLocation;
      }
 
-	
+	protected abstract void attack(Player player2, int xLocation2, int yLocation2);
+
+	public abstract Rectangle getHitBox();
 }

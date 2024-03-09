@@ -6,16 +6,20 @@ import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
 public class Grunt extends Enemy {
 
-	private Weapon gun;
+	private static Weapon gun;
 	private int testx = 10;
 	private int testy = 0;
 	private boolean shotIsShot = false;
 	private long lastShot = 0;
 	private Image gruntSprite;
+	
+	private int tempLocationX;
+	private int tempLocationY;
 
 	public Grunt(int damage, int health, int attackSpeed) {
 		super(damage, health, attackSpeed);
@@ -78,10 +82,14 @@ public class Grunt extends Enemy {
 
 	}
 
-	public Weapon getGun() {
+	public static Weapon getGun() {
 		return gun;
 	}
 	
+	@Override
+	public Rectangle getHitBox() {   // fattar inte riktigt hur dehär funkar
+		return new Rectangle(tempLocationX, tempLocationY, 5, 5);
+	}
 
 
 }
