@@ -51,8 +51,18 @@ public abstract class Enemy {
      protected void setYLocation(int yLocation) {
          this.yLocation = yLocation;
      }
+     
+
+	public int getHealth() {
+		return health;
+	}
+
+	public void setHealth(int health) {
+		this.health = health;
+	}
 
 	protected abstract void attack(Player player2, int xLocation2, int yLocation2);
 
 	public abstract Rectangle getHitBox();
+	
 }

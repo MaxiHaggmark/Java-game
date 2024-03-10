@@ -19,35 +19,30 @@ public class Main extends Application {
 		primaryStage.setWidth(1400);
 		primaryStage.setHeight(900);
 
-		Player player = new Player(25, 3, 5, 100, 100);
-		 WaveHandler waveHandler = new WaveHandler(2);
+		Player player = new Player(1, 3, 5, 100, 100);
+		WaveHandler waveHandler = new WaveHandler(2);
 		Location location = new Location(player, waveHandler);
-
-        
 
 		HBox mainContent = new HBox(location);
 
 		Scene scene = new Scene(mainContent);
-		
+
 		scene.setOnKeyPressed(event -> {
 			KeyCode keyPressed = event.getCode();
 			location.move(keyPressed);
 		});
-		
+
 		primaryStage.setScene(scene);
 		primaryStage.show();
 
-
 		AnimationTimer gameLoop = new AnimationTimer() {
-	        @Override
-	        public void handle(long now) {
-	            location.update();
-	        }
-	    };
+			@Override
+			public void handle(long now) {
+				location.update();
+			}
+		};
 
-	    gameLoop.start(); 
+		gameLoop.start();
 	}
-	
-
 
 }

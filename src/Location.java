@@ -1,11 +1,21 @@
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 
 import java.util.List;
 
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.scene.paint.Color;
 
 public class Location extends Canvas {
@@ -21,14 +31,11 @@ public class Location extends Canvas {
 	private long lastShot;
 	private CollisionHandling cHandler;
 	private Bullet bullet;
-
 	private WaveHandler waveHandler;
-
-	List<Bullet> bulletsToRemove = new ArrayList<>();
+    List<Bullet> bulletsToRemove = new ArrayList<>();
 	List<Enemy> enemiesToRemove = new ArrayList<>();
-	
-	
-	
+
+
 	public Location(Player player, WaveHandler waveHandler) {
 		this.player = player;
 		this.waveHandler = waveHandler;
@@ -56,6 +63,7 @@ public class Location extends Canvas {
 		drawGame();
 		checkCollision();
 		enemiesAndPowerups(System.currentTimeMillis(), gc);
+		waveHandler.spawnFirstWave();
 
 	}
 
@@ -77,7 +85,6 @@ public class Location extends Canvas {
 		player.heartBar(gc);
 		player.getGun().updateBullets();
 		player.getGun().renderBullets(gc);
-
 		for (Enemy enemies : waveHandler.enemies) {
 //			if (currentTime - lastShot >= 1000) {
 			Grunt.getGun().updateBullets();
@@ -108,28 +115,45 @@ public class Location extends Canvas {
 			deagle.getPower(player);
 			deagle.changeSprite(player);
 			deagle.setPickedUp(true);
+			System.out.println(player.getDamage());
 		}
-		
-		// bullet-enemy collision, borde funka men gör inte de. är inte helt insatt i hur collisoner funkar
+
+		// Fungerar som det ska nu, dem dör när dem blivit träffade två gånger
 		for (Bullet bullet : player.getGun().getBullets()) {
+			for (Enemy enemies : waveHandler.enemies) {
+				if (cHandler.isColliding(enemies.getHitBox(), bullet.getHitBox())) {
+					// lägger till de bullets o enemies som ska bort i en lista som rensas hela
+					// tiden
+					System.out.println("Träff");
+					bulletsToRemove.add(bullet);
+					enemies.setHealth(enemies.getHealth() - player.getDamage());
+					if (enemies.getHealth() <= 0) {
+						enemiesToRemove.add(enemies);
+						waveHandler.setEnemiesKilled(waveHandler.getEnemiesKilled() + 1);
+					}
+				}
+			}
+		}
+		// Enemy bullet-player
+		for (Enemy enemy : waveHandler.enemies) {
+			for (Bullet bullet : Grunt.getGun().getBullets()) {
+				if (cHandler.isColliding(bullet.getHitBox(), player.getHitBox()) && !bullet.isHit()) {
+					bulletsToRemove.add(bullet);
+					player.setHealth(player.getHealth() - 1);
+					bullet.setHit(true);
+				}
+			}
+		}
+
+		// enemy-player
 		for (Enemy enemies : waveHandler.enemies) {
-			if (cHandler.isColliding(enemies.getHitBox(), bullet.getHitBox())) {
-				// lägger till de bullets o enemies som ska bort i en lista som rensas hela tiden
-				 bulletsToRemove.add(bullet);
-		            enemiesToRemove.add(enemies);
-		            System.out.println("Träff");
+			if (cHandler.isColliding(enemies.getHitBox(), player.getHitBox())) {
+				enemiesToRemove.add(enemies);
+				System.out.println("Träff");
+			}
 		}
-		}
-		}
-		//enemy-player
-		for (Enemy enemies : waveHandler.enemies) {
-			if (cHandler.isColliding(enemies.getHitBox(), player.getHitBox())) {				
-		            enemiesToRemove.add(enemies);
-		            System.out.println("Träff");
-		}
-		}
-		
-		//rensar listorna, den här delen ska funka
+
+		// rensar listorna, den här delen ska funka
 		player.getGun().getBullets().removeAll(bulletsToRemove);
 		waveHandler.getEnemies().removeAll(enemiesToRemove);
 
@@ -153,10 +177,8 @@ public class Location extends Canvas {
 			deagle = new Deagle();
 			heart.spawnYourself(gc);
 			deagle.spawnYourself(gc);
-			waveHandler.spawnWave();
 		}
 	}
-
 //	private void addGrunt() {
 
 	// Grunt grunt = new Grunt(10, 100, 1, Enemy.xSpawnPoints, Enemy.ySpawnPoints);

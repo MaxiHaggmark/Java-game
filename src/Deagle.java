@@ -51,6 +51,13 @@
 		
 		public void getPower(Player player) {
 			player.setDamage(player.getDamage() + 1);
+			long delay = 10000L;
+		    TimerTask change = new TimerTask() {
+		        public void run() {
+					player.setDamage(player.getDamage() - 1);
+		        }
+		};
+	    timer.schedule(change, delay);
 		}
 		
 		

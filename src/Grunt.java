@@ -88,7 +88,7 @@ public class Grunt extends Enemy {
 	
 	@Override
 	public Rectangle getHitBox() {   // fattar inte riktigt hur dehär funkar
-		return new Rectangle(tempLocationX, tempLocationY, 5, 5);
+		return new Rectangle(xLocation, yLocation, 75, 100);
 	}
 
 
