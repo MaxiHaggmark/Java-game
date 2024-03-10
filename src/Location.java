@@ -11,12 +11,16 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.util.Duration;
 
 public class Location extends Canvas {
 	private int width = 1400;
@@ -32,6 +36,7 @@ public class Location extends Canvas {
 	private CollisionHandling cHandler;
 	private Bullet bullet;
 	private WaveHandler waveHandler;
+	private boolean gameActive = true;
     List<Bullet> bulletsToRemove = new ArrayList<>();
 	List<Enemy> enemiesToRemove = new ArrayList<>();
 
@@ -52,19 +57,25 @@ public class Location extends Canvas {
 		if (player.isMovementKey(keyPressed)) {
 			player.movePlayer(keyPressed);
 			GraphicsContext gc = getGraphicsContext2D();
-
+//waveOverlay();
 		}
 	}
 
 	public void update() { // uppdatare i 60 fps, vi borde typ lägga all draw här o göra denhär klassen
 							// till ett separat paket så fäljer vi kravspecce
 		GraphicsContext gc = getGraphicsContext2D();
-		gc.clearRect(0, 0, getWidth(), getHeight());
-		drawGame();
-		checkCollision();
-		enemiesAndPowerups(System.currentTimeMillis(), gc);
-		waveHandler.spawnFirstWave();
+		
+		// så vi kan pausa spelet
+		if(gameActive) {
+			gc.clearRect(0, 0, getWidth(), getHeight());
+			drawGame();
 
+			checkCollision();
+			enemiesAndPowerups(System.currentTimeMillis(), gc);
+			waveHandler.spawnFirstWave();
+		}
+		
+		
 	}
 
 	public void drawGame() {
@@ -179,6 +190,28 @@ public class Location extends Canvas {
 			deagle.spawnYourself(gc);
 		}
 	}
+		public void waveOverlay(int Wave) {
+			gameActive = false;
+			GraphicsContext gc = this.getGraphicsContext2D();
+			System.out.println("hej");
+		    gc.save(); 
+		    gc.setFont(new Font(48));
+		    gc.setFill(Color.RED);
+		    double width = this.getWidth();
+		    double height = this.getHeight();
+		    gc.fillText("Level " + Wave + " cleared!", width * 0.25, height * 0.5); 
+
+		    new Timeline(new KeyFrame(Duration.seconds(2), e -> {
+		        gc.restore(); 
+		        gc.clearRect(0, 0, width, height); 
+		        gameActive = true;
+		        drawGame(); 
+		    })).play();
+	
+		}
+	
+		
+		
 //	private void addGrunt() {
 
 	// Grunt grunt = new Grunt(10, 100, 1, Enemy.xSpawnPoints, Enemy.ySpawnPoints);

@@ -1,8 +1,10 @@
 import javafx.application.*;
+import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.scene.layout.*;
 import javafx.scene.*;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.animation.AnimationTimer;
@@ -12,8 +14,33 @@ public class Main extends Application {
 	public static void main(String[] args) {
 		launch(args);
 	}
-
 	public void start(Stage primaryStage) {
+	    primaryStage.setTitle("Gundown Sundown");
+	    Scene mainMenuScene = MainMenuScene(primaryStage);
+	    primaryStage.setScene(mainMenuScene);
+	    primaryStage.show();
+	}
+	
+	private Scene MainMenuScene(Stage primaryStage) {
+	    VBox menuLayout = new VBox(10); 
+	    menuLayout.setAlignment(Pos.CENTER);
+
+	    Button startGameButton = new Button("Start the Gundown");
+	    Button exitButton = new Button("Exit");
+	    menuLayout.getChildren().addAll(startGameButton, exitButton);
+
+	    startGameButton.setOnAction(e -> {
+	       
+	        startGame(primaryStage);
+	    });
+
+	    exitButton.setOnAction(e -> {
+	        Platform.exit();
+	    });
+
+	    return new Scene(menuLayout, 1400, 900); 
+	}
+	public void startGame(Stage primaryStage) {
 
 		primaryStage.setTitle("Gundown Sundown");
 		primaryStage.setWidth(1400);
@@ -22,7 +49,8 @@ public class Main extends Application {
 		Player player = new Player(1, 3, 5, 100, 100);
 		WaveHandler waveHandler = new WaveHandler(2);
 		Location location = new Location(player, waveHandler);
-
+		 waveHandler.setLocation(location);
+		 
 		HBox mainContent = new HBox(location);
 
 		Scene scene = new Scene(mainContent);
@@ -36,7 +64,7 @@ public class Main extends Application {
 		primaryStage.show();
 
 		AnimationTimer gameLoop = new AnimationTimer() {
-			@Override
+	
 			public void handle(long now) {
 				location.update();
 			}
@@ -44,5 +72,6 @@ public class Main extends Application {
 
 		gameLoop.start();
 	}
-
+	
+	
 }
