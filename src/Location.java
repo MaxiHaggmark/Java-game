@@ -73,6 +73,7 @@ public class Location extends Canvas {
 			checkCollision();
 			enemiesAndPowerups(System.currentTimeMillis(), gc);
 			waveHandler.spawnFirstWave();
+			endGame();
 		}
 		
 		
@@ -199,17 +200,26 @@ public class Location extends Canvas {
 		    gc.setFill(Color.RED);
 		    double width = this.getWidth();
 		    double height = this.getHeight();
+		    if (Wave < 100) {
 		    gc.fillText("Level " + Wave + " cleared!", width * 0.25, height * 0.5); 
-
+		    
 		    new Timeline(new KeyFrame(Duration.seconds(2), e -> {
 		        gc.restore(); 
 		        gc.clearRect(0, 0, width, height); 
 		        gameActive = true;
 		        drawGame(); 
 		    })).play();
-	
+		    }
+		    else {
+		    	 gc.fillText("You died", width * 0.25, height * 0.5); // kommentaren under endGame()
+		    }
 		}
 	
+		public void endGame() {
+			if(player.getHealth() == 0) { 
+				waveOverlay(width); //fusk lösning ska fixas men fungerar ytligt
+			}
+		}
 		
 		
 //	private void addGrunt() {

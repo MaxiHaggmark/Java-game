@@ -8,7 +8,7 @@ public class WaveHandler {
 	// de blev specifikt för grunts nu men vi får lösa fler enemies sen
 	private int enemiesPerWave;
 	private boolean firstWaveCleared = false;
-private int sheriffCounter = 2;
+private int sheriffCounter = 1;
 private Location location;
 private int Wave = 1;
 	public WaveHandler(int enemiesPerWave) {
@@ -30,16 +30,16 @@ private int Wave = 1;
 				Grunt grunt = new Grunt(1, 2, 1);
 				grunt.spawnYourself();
 				enemies.add(grunt);
-				if (enemiesPerWave >= 4) {
-					for (int x = 1; x < sheriffCounter; x++) {						
+				//if (enemiesPerWave >= 2) {
+				//	for (int x = 1; x < sheriffCounter; x++) {						
 						Sheriff sheriff = new Sheriff(1, 1, 1);
 						sheriff.spawnYourself();
 						enemies.add(sheriff);
 						//sheriffCounter = sheriffCounter + 1;
 						System.out.println(enemiesKilled);
-					}
+			//		}
 				
-				}
+			//	}
 			}
 		}
 	}

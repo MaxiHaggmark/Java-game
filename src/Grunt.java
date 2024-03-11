@@ -35,26 +35,19 @@ public class Grunt extends Enemy {
 //
 //		}));
 //		timeline.setCycleCount(Timeline.INDEFINITE);
-//		timeline.play();
+//		
 
-		if (shotIsShot && System.currentTimeMillis() - lastShot >= 1000) {
-			shotIsShot = false;
-		}
-		if (!shotIsShot && System.currentTimeMillis() - lastShot >= 1000) {
-			lastShot = System.currentTimeMillis();
-			shotIsShot = true;
-//			int dirX = player.getXLocation();
-//			int dirY = player.getYLocation();
-			if (player.getXLocation() <= 700) {
-				gun.attack(xLocation, yLocation, xDirection /-75, yDirection / 75);
-			} else if (player.getYLocation() <= 450) {
-				gun.attack(xLocation, yLocation, xDirection / 75, yDirection / -75);
-			} else if (player.getXLocation() <= 700 && player.getYLocation() <= 450) {
-				gun.attack(xLocation, yLocation, xDirection / -75, yDirection / -75);
-			} else {
-			gun.attack(xLocation, yLocation, xDirection / 75, yDirection / 75);
-			}
-		}
+	     
+	        double dirX = player.getXLocation() - xLocation;
+	        double dirY = player.getYLocation() - yLocation;  
+	        double length = Math.sqrt(dirX * dirX + dirY * dirY);
+	        dirX /= length;
+	        dirY /= length;
+
+	     
+	        int bulletSpeed = 3; 
+	        gun.attack(xLocation, yLocation, (int)(dirX * bulletSpeed), (int)(dirY * bulletSpeed));
+	    
 
 	}
 	public static int randomSpawnerX() {
