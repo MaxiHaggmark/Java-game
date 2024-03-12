@@ -18,47 +18,39 @@ public class Main extends Application {
 	public static void main(String[] args) {
 		launch(args);
 	}
+
 	public void start(Stage primaryStage) {
-	    primaryStage.setTitle("Gundown Sundown");
-	    Scene mainMenuScene = MainMenuScene(primaryStage);
-	    primaryStage.setScene(mainMenuScene);
-	    primaryStage.show();
+		primaryStage.setTitle("Gundown Sundown");
+		Scene mainMenuScene = MainMenuScene(primaryStage);
+		primaryStage.setScene(mainMenuScene);
+		primaryStage.show();
 	}
-	
+
 	private Scene MainMenuScene(Stage primaryStage) {
-	    VBox menuLayout = new VBox(10); 
-	    menuLayout.setAlignment(Pos.CENTER);
-	    Image backgroundImage = new Image("Images/gundownbackground.png");
-	    BackgroundImage background = new BackgroundImage(
-	    	    backgroundImage,
-	    	    BackgroundRepeat.NO_REPEAT,    // Repeat options for x-axis
-	    	    BackgroundRepeat.NO_REPEAT,    // Repeat options for y-axis
-	    	    BackgroundPosition.DEFAULT,    // Positioning
-	    	    new BackgroundSize(
-	    	        BackgroundSize.AUTO,       // Width
-	    	        BackgroundSize.AUTO,       // Height
-	    	        false,                     // Width set to contain image content
-	    	        false,                     // Height set to contain image content
-	    	        true,                      // Whether to preserve ratio
-	    	        true                       // Whether to use smooth scaling
-	    	    )
-	    	);
-	    Button startGameButton = new Button("Start the Gundown");
-	    Button exitButton = new Button("Exit");
-	    menuLayout.setBackground(new Background(background));
-	    menuLayout.getChildren().addAll(startGameButton, exitButton);
+		VBox menuLayout = new VBox(10);
+		menuLayout.setAlignment(Pos.CENTER);
+		Image backgroundImage = new Image("Images/gundownbackground.png");
+		BackgroundImage background = new BackgroundImage(backgroundImage, BackgroundRepeat.NO_REPEAT,
 
-	    startGameButton.setOnAction(e -> {
-	       
-	        startGame(primaryStage);
-	    });
+				BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT,
+				new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, true, true));
+		Button startGameButton = new Button("Start the Gundown");
+		Button exitButton = new Button("Exit");
+		menuLayout.setBackground(new Background(background));
+		menuLayout.getChildren().addAll(startGameButton, exitButton);
 
-	    exitButton.setOnAction(e -> {
-	        Platform.exit();
-	    });
+		startGameButton.setOnAction(e -> {
 
-	    return new Scene(menuLayout, 1400, 900); 
+			startGame(primaryStage);
+		});
+
+		exitButton.setOnAction(e -> {
+			Platform.exit();
+		});
+
+		return new Scene(menuLayout, 1400, 900);
 	}
+
 	public void startGame(Stage primaryStage) {
 
 		primaryStage.setTitle("Gundown Sundown");
@@ -68,8 +60,8 @@ public class Main extends Application {
 		Player player = new Player(1, 5, 5, 100, 100);
 		WaveHandler waveHandler = new WaveHandler(2);
 		Location location = new Location(player, waveHandler);
-		 waveHandler.setLocation(location);
-		 
+		waveHandler.setLocation(location);
+
 		HBox mainContent = new HBox(location);
 
 		Scene scene = new Scene(mainContent);
@@ -83,7 +75,7 @@ public class Main extends Application {
 		primaryStage.show();
 
 		AnimationTimer gameLoop = new AnimationTimer() {
-	
+
 			public void handle(long now) {
 				location.update();
 			}
@@ -91,6 +83,5 @@ public class Main extends Application {
 
 		gameLoop.start();
 	}
-	
-	
+
 }

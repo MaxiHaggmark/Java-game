@@ -41,7 +41,7 @@ public class Scoreboard {
                 file.getParentFile().mkdirs();
                 file.createNewFile();
             }
-            gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight()); // Clear the canvas
+            gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
             int yPos = 100;
             try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
                 String line;
