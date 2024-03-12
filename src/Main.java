@@ -5,6 +5,7 @@ import javafx.scene.layout.*;
 import javafx.scene.*;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 
@@ -27,10 +28,24 @@ public class Main extends Application {
 	private Scene MainMenuScene(Stage primaryStage) {
 	    VBox menuLayout = new VBox(10); 
 	    menuLayout.setAlignment(Pos.CENTER);
-	    
-	    
+	    Image backgroundImage = new Image("Images/gundownbackground.png");
+	    BackgroundImage background = new BackgroundImage(
+	    	    backgroundImage,
+	    	    BackgroundRepeat.NO_REPEAT,    // Repeat options for x-axis
+	    	    BackgroundRepeat.NO_REPEAT,    // Repeat options for y-axis
+	    	    BackgroundPosition.DEFAULT,    // Positioning
+	    	    new BackgroundSize(
+	    	        BackgroundSize.AUTO,       // Width
+	    	        BackgroundSize.AUTO,       // Height
+	    	        false,                     // Width set to contain image content
+	    	        false,                     // Height set to contain image content
+	    	        true,                      // Whether to preserve ratio
+	    	        true                       // Whether to use smooth scaling
+	    	    )
+	    	);
 	    Button startGameButton = new Button("Start the Gundown");
 	    Button exitButton = new Button("Exit");
+	    menuLayout.setBackground(new Background(background));
 	    menuLayout.getChildren().addAll(startGameButton, exitButton);
 
 	    startGameButton.setOnAction(e -> {

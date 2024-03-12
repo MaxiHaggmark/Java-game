@@ -46,7 +46,7 @@ public class Scoreboard {
             try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    gc.setFont(new Font(40));
+                    gc.setFont(new Font(25));
                     gc.setFill(Color.BLACK);
                     gc.fillText(line, 700, yPos);
                     yPos += 50;

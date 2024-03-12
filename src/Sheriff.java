@@ -17,6 +17,7 @@ public class Sheriff extends Enemy {
 	private boolean shotIsShot = false;
 	private long lastShot = 0;
 	private Image gruntSprite;
+	private boolean bumped = false;
 
 	private int tempLocationX;
 	private int tempLocationY;
@@ -62,7 +63,7 @@ public class Sheriff extends Enemy {
 	@Override
 	protected void attack(Player player, int xLocation2, int yLocation2) {
 		
-		 double movementSpeed = 1.0001;	  
+		 double movementSpeed = 0.9;	  
 		    if (xLocation < player.getXLocation()) {
 		        xLocation += movementSpeed; 
 		    } else if
@@ -77,8 +78,17 @@ public class Sheriff extends Enemy {
 		    }
 	}
 	@Override
-	public Rectangle getHitBox() {   // fattar inte riktigt hur dehär funkar
-		return new Rectangle(xLocation, yLocation, 150, 150);
+	public Rectangle getHitBox() {
+		return new Rectangle(xLocation, yLocation, 125, 125);
 	}
+
+	public boolean isBumped() {
+		return bumped;
+	}
+
+	public void setBumped(boolean bumped) {
+		this.bumped = bumped;
+	}
+	
 
 }

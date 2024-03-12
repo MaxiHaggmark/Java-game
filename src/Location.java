@@ -111,11 +111,8 @@ public class Location extends Canvas {
 		player.getGun().updateBullets();
 		player.getGun().renderBullets(gc);
 		for (Enemy enemies : waveHandler.enemies) {
-//			if (currentTime - lastShot >= 1000) {
 			Grunt.getGun().updateBullets();
 			Grunt.getGun().renderBullets(gc);
-			lastShot = System.currentTimeMillis();
-//			}
 		}
 
 		for (Enemy enemies : waveHandler.enemies) {
@@ -132,17 +129,6 @@ public class Location extends Canvas {
 
 	public void showScores() {
 		Scoreboard.loadScores(getGraphicsContext2D());
-//		ArrayList<String> scores = Scoreboard.getScoreList();
-//		GraphicsContext gc = this.getGraphicsContext2D();
-//		gc.setFont(new Font(40));
-//		gc.setFill(Color.BLACK);
-//		double width = this.getWidth();
-//		double height = this.getHeight();
-//		gc.fillText("Scores: ", width * 0.5, height * 0.5);
-//		for (String score : scores) {
-//			gc.fillText(score, width, height - 10);
-//		}
-
 	}
 
 	public void checkCollision() {
@@ -185,19 +171,20 @@ public class Location extends Canvas {
 			}
 		}
 
-		// enemy-player
-//		for (Enemy enemies : waveHandler.enemies) {
-//			if (cHandler.isColliding(enemies.getHitBox(), player.getHitBox())) {
-//				enemiesToRemove.add(enemies);
-//				System.out.println("Träff");
-//			}
-//		}
-
 		// Sheriff-player
 		for (Enemy sherrif : waveHandler.enemies) {
 			if (sherrif instanceof Sheriff) {
-				if (cHandler.isColliding(sherrif.getHitBox(), player.getHitBox())) {
+				long lastBump = 0L;
+				if (((Sheriff) sherrif).isBumped() == true && System.currentTimeMillis() - lastBump >= 5000) {
+					((Sheriff) sherrif).setBumped(false);
+				}
+				if (((Sheriff) sherrif).isBumped() == false && System.currentTimeMillis() - lastBump >= 5000) {
+					lastBump = System.currentTimeMillis();
+					((Sheriff) sherrif).setBumped(true);
+				}
+				if (cHandler.isColliding(sherrif.getHitBox(), player.getHitBox()) && ((Sheriff) sherrif).isBumped() == false) {
 					player.setHealth(player.getHealth() - 2);
+					((Sheriff) sherrif).setBumped(true);
 				}
 			}
 		}
@@ -265,12 +252,5 @@ public class Location extends Canvas {
 			isEnded = true;
 		}
 	}
-
-//	private void addGrunt() {
-
-	// Grunt grunt = new Grunt(10, 100, 1, Enemy.xSpawnPoints, Enemy.ySpawnPoints);
-	// grunt.spawnYourself();
-	// grunts.add(grunt);
-	// }
 
 }
