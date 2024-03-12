@@ -238,6 +238,9 @@ public class Location extends Canvas {
 
 	public void endGame() {
 		if (player.getHealth() <= 0) {
+			Scoreboard.saveScore(waveHandler.getScore());
+			System.out.println(waveHandler.getScore());
+			System.out.println("Score saved!");
 			waveOverlay(width); // fusk lösning ska fixas men fungerar ytligt
 		}
 	}

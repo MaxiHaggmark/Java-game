@@ -7,6 +7,9 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+
+import java.io.IOException;
+
 import javafx.animation.AnimationTimer;
 
 public class Main extends Application {
@@ -15,6 +18,7 @@ public class Main extends Application {
 		launch(args);
 	}
 	public void start(Stage primaryStage) {
+		Scoreboard.loadScores();
 	    primaryStage.setTitle("Gundown Sundown");
 	    Scene mainMenuScene = MainMenuScene(primaryStage);
 	    primaryStage.setScene(mainMenuScene);
@@ -24,7 +28,8 @@ public class Main extends Application {
 	private Scene MainMenuScene(Stage primaryStage) {
 	    VBox menuLayout = new VBox(10); 
 	    menuLayout.setAlignment(Pos.CENTER);
-
+	    
+	    
 	    Button startGameButton = new Button("Start the Gundown");
 	    Button exitButton = new Button("Exit");
 	    menuLayout.getChildren().addAll(startGameButton, exitButton);
