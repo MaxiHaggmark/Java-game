@@ -25,7 +25,7 @@ public class Sheriff extends Enemy {
 	public Sheriff(int damage, int health, int attackSpeed) {
 		super(damage, health, attackSpeed);
 		gun = new Weapon();
-		gruntSprite = new Image("Images/grunt.png", 150, 150, false, false);
+		gruntSprite = new Image("Images/sheriff.png", 150, 150, false, false);
 
 	}
 
@@ -73,7 +73,8 @@ public class Sheriff extends Enemy {
 		  
 		    if (yLocation < player.getYLocation()) {
 		        yLocation += movementSpeed; 
-		    } else if (yLocation > player.getYLocation()) {
+		    } 
+		    else if (yLocation > player.getYLocation()) {
 		        yLocation -= movementSpeed; 
 		    }
 	}
