@@ -43,9 +43,6 @@
 		public void drawYourself(GraphicsContext gc) {
 
 			gc.drawImage(deagleSprite, tempLocationX, tempLocationY);
-//			if (collisionDetected = true)
-//				gc.setFill(Color.DARKGOLDENROD);
-//			gc.fillRect(tempLocationX, tempLocationY, 32, 32);
 
 		}
 		
@@ -63,7 +60,7 @@
 		
 		public void changeSprite(Player player) {
 			player.setPoweredUp(true);
-			long delay = 2000L;
+			long delay = 10000L;
 		    TimerTask change = new TimerTask() {
 		        public void run() {
 		    		player.setPoweredUp(false);

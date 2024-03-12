@@ -37,9 +37,8 @@ public class Location extends Canvas {
 	private Bullet bullet;
 	private WaveHandler waveHandler;
 	private boolean gameActive = true;
-    List<Bullet> bulletsToRemove = new ArrayList<>();
+	List<Bullet> bulletsToRemove = new ArrayList<>();
 	List<Enemy> enemiesToRemove = new ArrayList<>();
-
 
 	public Location(Player player, WaveHandler waveHandler) {
 		this.player = player;
@@ -64,9 +63,9 @@ public class Location extends Canvas {
 	public void update() { // uppdatare i 60 fps, vi borde typ lägga all draw här o göra denhär klassen
 							// till ett separat paket så fäljer vi kravspecce
 		GraphicsContext gc = getGraphicsContext2D();
-		
+
 		// så vi kan pausa spelet
-		if(gameActive) {
+		if (gameActive) {
 			gc.clearRect(0, 0, getWidth(), getHeight());
 			drawGame();
 
@@ -75,26 +74,39 @@ public class Location extends Canvas {
 			waveHandler.spawnFirstWave();
 			endGame();
 		}
-		
-		
+
 	}
 
 	public void drawGame() {
 		GraphicsContext gc = getGraphicsContext2D();
 
-		gc.setFill(Color.DARKGOLDENROD);
-		gc.fillRect(0, 0, width, height);
+		if (waveHandler.getWave() % 3 != 0) {
+			gc.setFill(Color.DARKGOLDENROD);
+			gc.fillRect(0, 0, width, height);
 
-		gc.setLineWidth(75);
-		gc.setStroke(Color.SADDLEBROWN);
-		gc.strokeRect(0, 0, width, height);
+			gc.setLineWidth(75);
+			gc.setStroke(Color.SADDLEBROWN);
+			gc.strokeRect(0, 0, width, height);
 
-		gc.setLineWidth(5);
-		gc.setStroke(Color.BLACK);
-		gc.strokeRect(35, 35, width - 70, height - 70);
+			gc.setLineWidth(5);
+			gc.setStroke(Color.BLACK);
+			gc.strokeRect(35, 35, width - 70, height - 70);
+		} else {
+			gc.setFill(Color.CRIMSON);
+			gc.fillRect(0, 0, width, height);
+
+			gc.setLineWidth(75);
+			gc.setStroke(Color.SADDLEBROWN);
+			gc.strokeRect(0, 0, width, height);
+
+			gc.setLineWidth(5);
+			gc.setStroke(Color.BLACK);
+			gc.strokeRect(35, 35, width - 70, height - 70);
+		}
 
 		player.drawYourself(gc);
 		player.heartBar(gc);
+		player.scoreBar(waveHandler, gc);
 		player.getGun().updateBullets();
 		player.getGun().renderBullets(gc);
 		for (Enemy enemies : waveHandler.enemies) {
@@ -127,7 +139,6 @@ public class Location extends Canvas {
 			deagle.getPower(player);
 			deagle.changeSprite(player);
 			deagle.setPickedUp(true);
-			System.out.println(player.getDamage());
 		}
 
 		// Fungerar som det ska nu, dem dör när dem blivit träffade två gånger
@@ -140,6 +151,7 @@ public class Location extends Canvas {
 					bulletsToRemove.add(bullet);
 					enemies.setHealth(enemies.getHealth() - player.getDamage());
 					if (enemies.getHealth() <= 0) {
+						waveHandler.setScore(waveHandler.getScore() + 1);
 						enemiesToRemove.add(enemies);
 						waveHandler.setEnemiesKilled(waveHandler.getEnemiesKilled() + 1);
 					}
@@ -158,10 +170,19 @@ public class Location extends Canvas {
 		}
 
 		// enemy-player
-		for (Enemy enemies : waveHandler.enemies) {
-			if (cHandler.isColliding(enemies.getHitBox(), player.getHitBox())) {
-				enemiesToRemove.add(enemies);
-				System.out.println("Träff");
+//		for (Enemy enemies : waveHandler.enemies) {
+//			if (cHandler.isColliding(enemies.getHitBox(), player.getHitBox())) {
+//				enemiesToRemove.add(enemies);
+//				System.out.println("Träff");
+//			}
+//		}
+
+		// Sheriff-player
+		for (Enemy sherrif : waveHandler.enemies) {
+			if (sherrif instanceof Sheriff) {
+				if (cHandler.isColliding(sherrif.getHitBox(), player.getHitBox())) {
+					player.setHealth(player.getHealth() - 2);
+				}
 			}
 		}
 
@@ -191,37 +212,36 @@ public class Location extends Canvas {
 			deagle.spawnYourself(gc);
 		}
 	}
-		public void waveOverlay(int Wave) {
-			gameActive = false;
-			GraphicsContext gc = this.getGraphicsContext2D();
-			System.out.println("hej");
-		    gc.save(); 
-		    gc.setFont(new Font(48));
-		    gc.setFill(Color.RED);
-		    double width = this.getWidth();
-		    double height = this.getHeight();
-		    if (Wave < 100) {
-		    gc.fillText("Level " + Wave + " cleared!", width * 0.25, height * 0.5); 
-		    
-		    new Timeline(new KeyFrame(Duration.seconds(2), e -> {
-		        gc.restore(); 
-		        gc.clearRect(0, 0, width, height); 
-		        gameActive = true;
-		        drawGame(); 
-		    })).play();
-		    }
-		    else {
-		    	 gc.fillText("You died", width * 0.25, height * 0.5); // kommentaren under endGame()
-		    }
+
+	public void waveOverlay(int Wave) {
+		gameActive = false;
+		GraphicsContext gc = this.getGraphicsContext2D();
+		System.out.println("hej");
+		gc.save();
+		gc.setFont(new Font(48));
+		gc.setFill(Color.RED);
+		double width = this.getWidth();
+		double height = this.getHeight();
+		if (Wave < 100) {
+			gc.fillText("Level " + Wave + " cleared!", width * 0.25, height * 0.5);
+
+			new Timeline(new KeyFrame(Duration.seconds(2), e -> {
+				gc.restore();
+				gc.clearRect(0, 0, width, height);
+				gameActive = true;
+				drawGame();
+			})).play();
+		} else {
+			gc.fillText("You died", width * 0.25, height * 0.5); // kommentaren under endGame()
 		}
-	
-		public void endGame() {
-			if(player.getHealth() == 0) { 
-				waveOverlay(width); //fusk lösning ska fixas men fungerar ytligt
-			}
+	}
+
+	public void endGame() {
+		if (player.getHealth() <= 0) {
+			waveOverlay(width); // fusk lösning ska fixas men fungerar ytligt
 		}
-		
-		
+	}
+
 //	private void addGrunt() {
 
 	// Grunt grunt = new Grunt(10, 100, 1, Enemy.xSpawnPoints, Enemy.ySpawnPoints);

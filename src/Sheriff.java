@@ -24,7 +24,7 @@ public class Sheriff extends Enemy {
 	public Sheriff(int damage, int health, int attackSpeed) {
 		super(damage, health, attackSpeed);
 		gun = new Weapon();
-		gruntSprite = new Image("Images/grunt.png", 75, 100, false, false);
+		gruntSprite = new Image("Images/grunt.png", 150, 150, false, false);
 
 	}
 
@@ -62,7 +62,7 @@ public class Sheriff extends Enemy {
 	@Override
 	protected void attack(Player player, int xLocation2, int yLocation2) {
 		
-		 int movementSpeed = 2;	  
+		 double movementSpeed = 1.0001;	  
 		    if (xLocation < player.getXLocation()) {
 		        xLocation += movementSpeed; 
 		    } else if
@@ -78,7 +78,7 @@ public class Sheriff extends Enemy {
 	}
 	@Override
 	public Rectangle getHitBox() {   // fattar inte riktigt hur dehär funkar
-		return new Rectangle(tempLocationX, tempLocationY, 5, 5);
+		return new Rectangle(xLocation, yLocation, 150, 150);
 	}
 
 }

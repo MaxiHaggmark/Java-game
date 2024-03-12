@@ -1,8 +1,12 @@
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.util.Duration;
 
 public class Player {
 	private int damage;
@@ -47,13 +51,19 @@ public class Player {
 
 	public void drawYourself(GraphicsContext gc) {
 		gc.drawImage(spriteDefault, xLocation, yLocation);
-			
+
 	}
-	
+
 	public void heartBar(GraphicsContext gc) {
 		for (int i = 0; i < health; i++) {
 			gc.drawImage(hearts, i * 40 + 25, 0);
 		}
+	}
+
+	public void scoreBar(WaveHandler waveHandler, GraphicsContext gc) {
+		gc.setFont(new Font(36));
+		gc.setFill(Color.BLACK);
+		gc.fillText("Score: " + waveHandler.getScore(), 1100, 30);
 	}
 
 	public void movePlayer(KeyCode keyPressed) {
@@ -63,7 +73,6 @@ public class Player {
 
 		switch (keyPressed) {
 		case UP:
-			if (!poweredUp) 
 			yLocation = yLocation - 20;
 			xTest = 0;
 			yTest = -7;
@@ -91,7 +100,6 @@ public class Player {
 		gun.attack(xLocation, yLocation, xTest, yTest);
 	}
 
-
 	public void setDefaultSprite(KeyCode keypressed) {
 		switch (keypressed) {
 		case UP:
@@ -108,14 +116,14 @@ public class Player {
 			break;
 		default:
 			break;
-		}	
+		}
 	}
-	
+
 	public boolean isMovementKey(KeyCode keyPressed) {
 		if (keyPressed.isArrowKey()) {
 			return true;
 		}
-			return false;
+		return false;
 	}
 
 	public int getDamage() {
@@ -170,7 +178,6 @@ public class Player {
 	public void setHealth(int health) {
 		this.health = health;
 	}
-	
 
 	public boolean isPoweredUp() {
 		return poweredUp;

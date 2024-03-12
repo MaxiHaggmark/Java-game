@@ -8,9 +8,11 @@ public class WaveHandler {
 	// de blev specifikt för grunts nu men vi får lösa fler enemies sen
 	private int enemiesPerWave;
 	private boolean firstWaveCleared = false;
-private int sheriffCounter = 1;
-private Location location;
-private int Wave = 1;
+	private int sheriffCounter = 1;
+	private Location location;
+	private int Wave = 1;
+	private int score = 0;
+
 	public WaveHandler(int enemiesPerWave) {
 		this.enemies = new ArrayList<>();
 		this.enemiesPerWave = enemiesPerWave;
@@ -18,28 +20,25 @@ private int Wave = 1;
 	}
 
 	public void spawnWave() {
-		
-	
+
 		if (getEnemies().isEmpty()) {
 			location.waveOverlay(Wave);
 			Wave++;
-	
+			score = score + 5;
 			enemiesPerWave += 1;
+
 			for (int i = 1; i < enemiesPerWave; i++) {
 				enemiesKilled = 0;
 				Grunt grunt = new Grunt(1, 2, 1);
 				grunt.spawnYourself();
 				enemies.add(grunt);
-				//if (enemiesPerWave >= 2) {
-				//	for (int x = 1; x < sheriffCounter; x++) {						
-						Sheriff sheriff = new Sheriff(1, 1, 1);
-						sheriff.spawnYourself();
-						enemies.add(sheriff);
-						//sheriffCounter = sheriffCounter + 1;
-						System.out.println(enemiesKilled);
-			//		}
-				
-			//	}
+				if (i % 3 == 0) {
+					Sheriff sheriff = new Sheriff(1, 5, 1);
+					sheriff.spawnYourself();
+					enemies.add(sheriff);
+					System.out.println(enemiesKilled);
+
+				}
 			}
 		}
 	}
@@ -51,11 +50,11 @@ private int Wave = 1;
 				grunt.spawnYourself();
 				enemies.add(grunt);
 				firstWaveCleared = true;
-              
+
 			}
 		} else {
 			spawnWave();
-			
+
 		}
 	}
 
@@ -70,10 +69,23 @@ private int Wave = 1;
 	public void setEnemiesKilled(int enemiesKilled) {
 		this.enemiesKilled = enemiesKilled;
 	}
+
+	public void setLocation(Location location) {
+		this.location = location;
+	}
+
+	public int getScore() {
+		return score;
+	}
+
+	public void setScore(int score) {
+		this.score = score;
+	}
+
+	public int getWave() {
+		return Wave;
+	}
 	
-	   public void setLocation(Location location) {
-	        this.location = location;
-	    }
-	 
+	
 
 }
