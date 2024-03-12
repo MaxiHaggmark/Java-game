@@ -39,6 +39,7 @@ public class Location extends Canvas {
 	private boolean gameActive = true;
 	List<Bullet> bulletsToRemove = new ArrayList<>();
 	List<Enemy> enemiesToRemove = new ArrayList<>();
+	private boolean isEnded = false;
 
 	public Location(Player player, WaveHandler waveHandler) {
 		this.player = player;
@@ -252,10 +253,16 @@ public class Location extends Canvas {
 	}
 
 	public void endGame() {
+		if (isEnded) {
+			return;
+		}
 		if (player.getHealth() <= 0) {
-			Scoreboard.saveScore(waveHandler.getScore());
+			if (waveHandler.getScore() > 0) {
+				Scoreboard.saveScore(waveHandler.getScore());
+			}
 			showScores();
 			waveOverlay(width); // fusk lösning ska fixas men fungerar ytligt
+			isEnded = true;
 		}
 	}
 
