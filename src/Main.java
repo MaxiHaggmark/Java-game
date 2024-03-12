@@ -18,7 +18,6 @@ public class Main extends Application {
 		launch(args);
 	}
 	public void start(Stage primaryStage) {
-		Scoreboard.loadScores();
 	    primaryStage.setTitle("Gundown Sundown");
 	    Scene mainMenuScene = MainMenuScene(primaryStage);
 	    primaryStage.setScene(mainMenuScene);

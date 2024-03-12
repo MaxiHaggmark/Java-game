@@ -4,9 +4,19 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+
 
 public class Scoreboard {
+	private static ArrayList<String> scoreList;
     private static String SCORES_FILE = "Score/scores.txt";
+    public Scoreboard() {
+    	scoreList = new ArrayList<String>();
+    }
 
     public static void saveScore(int score) {
         File file = new File(SCORES_FILE);
@@ -24,21 +34,33 @@ public class Scoreboard {
         }
     }
 
-    public static void loadScores() {
+    public static void loadScores(GraphicsContext gc) {
         File file = new File(SCORES_FILE);
         try {
             if (!file.exists()) {
                 file.getParentFile().mkdirs();
                 file.createNewFile();
             }
+            gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight()); // Clear the canvas
+            int yPos = 100;
             try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    System.out.println(line); // You can store or display scores as needed
+                    gc.setFont(new Font(40));
+                    gc.setFill(Color.BLACK);
+                    gc.fillText(line, 700, yPos);
+                    yPos += 50;
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+
+	public static ArrayList<String> getScoreList() {
+		return scoreList;
+	}
+    
+    
 }

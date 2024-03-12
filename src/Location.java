@@ -129,6 +129,21 @@ public class Location extends Canvas {
 
 	}
 
+	public void showScores() {
+		Scoreboard.loadScores(getGraphicsContext2D());
+//		ArrayList<String> scores = Scoreboard.getScoreList();
+//		GraphicsContext gc = this.getGraphicsContext2D();
+//		gc.setFont(new Font(40));
+//		gc.setFill(Color.BLACK);
+//		double width = this.getWidth();
+//		double height = this.getHeight();
+//		gc.fillText("Scores: ", width * 0.5, height * 0.5);
+//		for (String score : scores) {
+//			gc.fillText(score, width, height - 10);
+//		}
+
+	}
+
 	public void checkCollision() {
 		if (cHandler.isColliding(player.getHitBox(), heart.getHitBox()) && !heart.isPickedUp()) {
 			heart.getPower(player);
@@ -239,8 +254,7 @@ public class Location extends Canvas {
 	public void endGame() {
 		if (player.getHealth() <= 0) {
 			Scoreboard.saveScore(waveHandler.getScore());
-			System.out.println(waveHandler.getScore());
-			System.out.println("Score saved!");
+			showScores();
 			waveOverlay(width); // fusk lösning ska fixas men fungerar ytligt
 		}
 	}
