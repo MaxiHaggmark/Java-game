@@ -36,6 +36,7 @@ public class Location extends Canvas {
 	private CollisionHandling cHandler;
 	private Bullet bullet;
 	private WaveHandler waveHandler;
+	private SimpleAudioPlayer audioPlayer;
 	private boolean gameActive = true;
 	List<Bullet> bulletsToRemove = new ArrayList<>();
 	List<Enemy> enemiesToRemove = new ArrayList<>();
@@ -49,6 +50,11 @@ public class Location extends Canvas {
 		setHeight(height);
 		heart = new HPUP();
 		deagle = new Deagle();
+		try {
+	        audioPlayer = new SimpleAudioPlayer("Sounds/hurt_c_08-102842.wav");
+	    } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+	        e.printStackTrace();
+	    }
 
 	}
 
@@ -150,6 +156,9 @@ public class Location extends Canvas {
 					// lägger till de bullets o enemies som ska bort i en lista som rensas hela
 					// tiden
 					System.out.println("Träff");
+					if (audioPlayer != null) {
+			            audioPlayer.play();
+			        }
 					bulletsToRemove.add(bullet);
 					enemies.setHealth(enemies.getHealth() - player.getDamage());
 					if (enemies.getHealth() <= 0) {
@@ -164,6 +173,9 @@ public class Location extends Canvas {
 		for (Enemy enemy : waveHandler.enemies) {
 			for (Bullet bullet : Grunt.getGun().getBullets()) {
 				if (cHandler.isColliding(bullet.getHitBox(), player.getHitBox()) && !bullet.isHit()) {
+					if (audioPlayer != null) {
+			            audioPlayer.play();
+			        }
 					bulletsToRemove.add(bullet);
 					player.setHealth(player.getHealth() - 1);
 					bullet.setHit(true);

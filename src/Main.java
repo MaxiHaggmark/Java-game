@@ -11,6 +11,9 @@ import javafx.scene.input.KeyCode;
 
 import java.io.IOException;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+
 import javafx.animation.AnimationTimer;
 
 public class Main extends Application {
@@ -20,10 +23,26 @@ public class Main extends Application {
 	}
 
 	public void start(Stage primaryStage) {
+<<<<<<< HEAD
 		primaryStage.setTitle("Gundown Sundown");
 		Scene mainMenuScene = MainMenuScene(primaryStage);
 		primaryStage.setScene(mainMenuScene);
 		primaryStage.show();
+=======
+		try {
+			SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer("sd");
+		} catch (UnsupportedAudioFileException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		} catch (LineUnavailableException e) {
+			e.printStackTrace();
+		}
+	    primaryStage.setTitle("Gundown Sundown");
+	    Scene mainMenuScene = MainMenuScene(primaryStage);
+	    primaryStage.setScene(mainMenuScene);
+	    primaryStage.show();
+>>>>>>> 6f96c36 (Sound effects, ska lägga till bakgrundsmusik också)
 	}
 
 	private Scene MainMenuScene(Stage primaryStage) {
