@@ -23,12 +23,10 @@ public class Main extends Application {
 	}
 
 	public void start(Stage primaryStage) {
-<<<<<<< HEAD
 		primaryStage.setTitle("Gundown Sundown");
 		Scene mainMenuScene = MainMenuScene(primaryStage);
 		primaryStage.setScene(mainMenuScene);
 		primaryStage.show();
-=======
 		try {
 			SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer("sd");
 		} catch (UnsupportedAudioFileException e) {
@@ -42,7 +40,6 @@ public class Main extends Application {
 	    Scene mainMenuScene = MainMenuScene(primaryStage);
 	    primaryStage.setScene(mainMenuScene);
 	    primaryStage.show();
->>>>>>> 6f96c36 (Sound effects, ska lägga till bakgrundsmusik också)
 	}
 
 	private Scene MainMenuScene(Stage primaryStage) {
