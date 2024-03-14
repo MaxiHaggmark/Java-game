@@ -29,15 +29,7 @@ public class Grunt extends Enemy {
 	}
 
 	// @Override
-	public void attack(Player player, int xDirection, int yDirection) {
-//		Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(2), ev -> {
-//
-//
-//		}));
-//		timeline.setCycleCount(Timeline.INDEFINITE);
-//		
-
-	     
+	public void attack(Player player, int xDirection, int yDirection) {	     
 	        double dirX = player.getXLocation() - xLocation;
 	        double dirY = player.getYLocation() - yLocation;  
 	        double length = Math.sqrt(dirX * dirX + dirY * dirY);
@@ -51,12 +43,12 @@ public class Grunt extends Enemy {
 
 	}
 	public static int randomSpawnerX() {
-		int randX = new Random().nextInt(1330 - 75) + 75;
+		int randX = new Random().nextInt(1300 - 75) + 75;
 		return randX;
 	}
 
 	public static int randomSpawnerY() {
-		int randY = new Random().nextInt(830 - 75) + 75;
+		int randY = new Random().nextInt(800 - 75) + 75;
 		return randY;
 	}
 	

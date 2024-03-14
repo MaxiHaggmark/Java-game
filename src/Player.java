@@ -73,21 +73,33 @@ public class Player {
 
 		switch (keyPressed) {
 		case UP:
+			if (yLocation <= 45) {
+				return;
+			}
 			yLocation = yLocation - 20;
 			xTest = 0;
 			yTest = -7;
 			break;
 		case DOWN:
+			if (yLocation >= 760) {
+				return;
+			}
 			yLocation = yLocation + 20;
 			xTest = 0;
 			yTest = 7;
 			break;
 		case LEFT:
+			if (xLocation <= 45) {
+				return;
+			}
 			xLocation = xLocation - 20;
 			xTest = -7;
 			yTest = 0;
 			break;
 		case RIGHT:
+			if (xLocation >= 1278) {
+				return;
+			}
 			xLocation = xLocation + 20;
 			xTest = 7;
 			yTest = 0;

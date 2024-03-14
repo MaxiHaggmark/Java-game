@@ -23,19 +23,15 @@ public class Main extends Application {
 	}
 
 	public void start(Stage primaryStage) {
-		primaryStage.setTitle("Gundown Sundown");
-		Scene mainMenuScene = MainMenuScene(primaryStage);
-		primaryStage.setScene(mainMenuScene);
-		primaryStage.show();
-		try {
-			SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer("sd");
-		} catch (UnsupportedAudioFileException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		} catch (LineUnavailableException e) {
-			e.printStackTrace();
-		}
+//		try {
+//			SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer("sd");
+//		} catch (UnsupportedAudioFileException e) {
+//			e.printStackTrace();
+//		} catch (IOException e) {
+//			e.printStackTrace();
+//		} catch (LineUnavailableException e) {
+//			e.printStackTrace();
+//		}
 	    primaryStage.setTitle("Gundown Sundown");
 	    Scene mainMenuScene = MainMenuScene(primaryStage);
 	    primaryStage.setScene(mainMenuScene);
@@ -64,14 +60,14 @@ public class Main extends Application {
 			Platform.exit();
 		});
 
-		return new Scene(menuLayout, 1400, 900);
+		return new Scene(menuLayout, 1400, 925);
 	}
 
 	public void startGame(Stage primaryStage) {
 
 		primaryStage.setTitle("Gundown Sundown");
 		primaryStage.setWidth(1400);
-		primaryStage.setHeight(900);
+		primaryStage.setHeight(925);
 
 		Player player = new Player(1, 5, 5, 100, 100);
 		WaveHandler waveHandler = new WaveHandler(2);

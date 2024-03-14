@@ -41,13 +41,17 @@ public class Scoreboard {
                 file.getParentFile().mkdirs();
                 file.createNewFile();
             }
-            gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
+            gc.setFill(Color.BLACK);
+            gc.fillRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
             int yPos = 100;
             try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
                 String line;
+                gc.setFont(new Font(40));
+                gc.setFill(Color.GOLD);
+                gc.fillText("HIGHSCORES", 700, 50);
                 while ((line = reader.readLine()) != null) {
                     gc.setFont(new Font(25));
-                    gc.setFill(Color.BLACK);
+                    gc.setFill(Color.GOLD);
                     gc.fillText(line, 700, yPos);
                     yPos += 50;
                 }

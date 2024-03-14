@@ -27,18 +27,17 @@ public class WaveHandler {
 			score = score + 5;
 			enemiesPerWave += 1;
 
+			if (Wave % 3 == 0) {
+				Sheriff sheriff = new Sheriff(1, 5, 1);
+				sheriff.spawnYourself();
+				enemies.add(sheriff);
+				System.out.println(enemiesKilled);
+			}
 			for (int i = 1; i < enemiesPerWave; i++) {
 				enemiesKilled = 0;
 				Grunt grunt = new Grunt(1, 2, 1);
 				grunt.spawnYourself();
 				enemies.add(grunt);
-				if (i % 3 == 0) {
-					Sheriff sheriff = new Sheriff(1, 5, 1);
-					sheriff.spawnYourself();
-					enemies.add(sheriff);
-					System.out.println(enemiesKilled);
-
-				}
 			}
 		}
 	}
