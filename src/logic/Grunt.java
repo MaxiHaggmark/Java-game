@@ -1,17 +1,29 @@
+package logic;
+
+/**
+ * Subklass till superklassen "Enemy", skapar och ritar fiender som kan skjuta åt spelarens riktning.
+ * @author vicfu062
+ */
+
 import java.util.Random;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
+
+import graphics.EntityRender;
+import graphics.SpawnableRender;
 import javafx.scene.shape.Rectangle;
 
 public class Grunt extends Enemy {
 
+	private static SpawnableRender wRender;
+	private static EntityRender eRender;
 	private static Weapon gun;
-	private Image gruntSprite;
+	private int xLocation;
+	private int yLocation;
 
 	public Grunt(int damage, int health, int attackSpeed) {
 		super(damage, health, attackSpeed);
 		gun = new Weapon();
-		gruntSprite = new Image("Images/grunt.png", 75, 100, false, false);
+		wRender = new SpawnableRender();
+		eRender = new EntityRender();
 
 	}
 
@@ -39,18 +51,9 @@ public class Grunt extends Enemy {
 		return randY;
 	}
 
-	@Override
 	public void spawnYourself() {
 		xLocation = randomSpawnerX();
 		yLocation = randomSpawnerY();
-
-	}
-
-	@Override
-	public void render(GraphicsContext gc) {
-		gc.drawImage(gruntSprite, xLocation, yLocation);
-//		gc.setFill(Color.BLACK);
-//		gc.fillRect(xLocation, yLocation, 25, 25);
 
 	}
 
@@ -58,9 +61,26 @@ public class Grunt extends Enemy {
 		return gun;
 	}
 
+	public static SpawnableRender getWRender() {
+		return wRender;
+	}
+	
+	public static EntityRender getERender() {
+		return eRender;
+	}
+
 	@Override
-	public Rectangle getHitBox() { // fattar inte riktigt hur dehär funkar
+	public Rectangle getHitBox() {
 		return new Rectangle(xLocation, yLocation, 75, 100);
 	}
+
+	public int getxLocation() {
+		return xLocation;
+	}
+
+	public int getyLocation() {
+		return yLocation;
+	}
+	
 
 }

@@ -1,6 +1,11 @@
+package graphics;
 import javafx.application.*;
+
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
+import logic.Game;
+import logic.Player;
+import logic.WaveHandler;
 import javafx.scene.layout.*;
 import javafx.scene.*;
 import javafx.scene.control.Button;
@@ -22,7 +27,7 @@ public class Main extends Application {
 
 	public void start(Stage primaryStage) {
 //		try {
-//			SimpleAudioPlayer audioPlayer = new SimpleAudioPlayer("sd");
+//			audioPlayer audioPlayer = new audioPlayer("sd");
 //		} catch (UnsupportedAudioFileException e) {
 //			e.printStackTrace();
 //		} catch (IOException e) {
@@ -68,16 +73,18 @@ public class Main extends Application {
 
 		Player player = new Player(1, 5, 5, 100, 100);
 		WaveHandler waveHandler = new WaveHandler(2);
-		Location location = new Location(player, waveHandler);
-		waveHandler.setLocation(location);
+		EntityRender eRender = new EntityRender();
+		Game game = new Game(player, waveHandler);
+		GameRender gRender = new GameRender(game, player, waveHandler);
+		waveHandler.setGame(game);
 
-		HBox mainContent = new HBox(location);
+		HBox mainContent = new HBox(gRender);
 
 		Scene scene = new Scene(mainContent);
 
 		scene.setOnKeyPressed(event -> {
 			KeyCode keyPressed = event.getCode();
-			location.move(keyPressed);
+			player.movePlayer(keyPressed, eRender);
 		});
 
 		primaryStage.setScene(scene);
@@ -86,7 +93,12 @@ public class Main extends Application {
 		AnimationTimer gameLoop = new AnimationTimer() {
 
 			public void handle(long now) {
-				location.update();
+				if (waveHandler.isOverlayNeeded()) {
+			        gRender.waveOverlay(waveHandler.getWave());
+			        waveHandler.setOverlayNeeded(false); // Reset the flag after showing the overlay
+			    }
+				game.update();
+				gRender.drawGame(waveHandler, player);
 			}
 		};
 

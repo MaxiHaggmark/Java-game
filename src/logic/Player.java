@@ -1,10 +1,11 @@
+package logic;
+
+import graphics.EntityRender;
+import graphics.SpawnableRender;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Font;
-
 
 public class Player {
 	private int damage;
@@ -15,15 +16,11 @@ public class Player {
 	private int xLocation;
 	private int yLocation;
 	private int xTest;
+	private KeyCode lastDirection = KeyCode.RIGHT;
 	private int yTest; // riktning och hastighet på skotten
 	private Weapon gun;
-	private Image spriteDefault;
-	private Image spriteRight;
-	private Image spriteLeft;
+	private SpawnableRender wRender;
 	private boolean poweredUp;
-	private Image powerUpStatus;
-	private Image powerUpStatusRight;
-	private Image hearts;
 
 	public Player(int damage, int health, int attackSpeed, int xLocation, int yLocation) {
 		this.damage = damage;
@@ -31,42 +28,20 @@ public class Player {
 		this.attackSpeed = attackSpeed;
 		this.xLocation = xLocation;
 		this.yLocation = yLocation;
-		spriteDefault = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
-		spriteRight = new Image("Images/cowboyspriteplaceholder.png", 75, 100, false, false);
-		spriteLeft = new Image("Images/cowboyspriteplaceholderleft.png", 75, 100, false, false);
-		powerUpStatus = new Image("Images/cowboyspriteplaceholderpower.png", 75, 100, false, false);
-		powerUpStatusRight = new Image("Images/cowboyspriteplaceholderpowerright.png", 75, 100, false, false);
-		hearts = new Image("Images/heart.png", 30, 30, false, false);
 
 		gun = new Weapon();
+		wRender = new SpawnableRender();
 	}
 
 	public void Attack() {
 
 	}
 
-	public void drawYourself(GraphicsContext gc) {
-		gc.drawImage(spriteDefault, xLocation, yLocation);
-
-	}
-
-	public void heartBar(GraphicsContext gc) {
-		for (int i = 0; i < health; i++) {
-			gc.drawImage(hearts, i * 40 + 25, 0);
-		}
-	}
-
-	public void scoreBar(WaveHandler waveHandler, GraphicsContext gc) {
-		gc.setFont(new Font(36));
-		gc.setFill(Color.BLACK);
-		gc.fillText("Score: " + waveHandler.getScore(), 1100, 30);
-	}
-
-	public void movePlayer(KeyCode keyPressed) {
+	public void movePlayer(KeyCode keyPressed, EntityRender eRender) {
 		if (!keyPressed.isArrowKey()) {
 			return;
 		}
-
+		this.lastDirection = keyPressed;
 		switch (keyPressed) {
 		case UP:
 			if (yLocation <= 45) {
@@ -103,28 +78,7 @@ public class Player {
 		default:
 			break;
 		}
-
-		setDefaultSprite(keyPressed);
 		gun.attack(xLocation, yLocation, xTest, yTest);
-	}
-
-	public void setDefaultSprite(KeyCode keypressed) {
-		switch (keypressed) {
-		case UP:
-			spriteDefault = poweredUp ? powerUpStatusRight : spriteRight;
-			break;
-		case DOWN:
-			spriteDefault = poweredUp ? powerUpStatusRight : spriteRight;
-			break;
-		case LEFT:
-			spriteDefault = poweredUp ? powerUpStatus : spriteLeft;
-			break;
-		case RIGHT:
-			spriteDefault = poweredUp ? powerUpStatusRight : spriteRight;
-			break;
-		default:
-			break;
-		}
 	}
 
 	public boolean isMovementKey(KeyCode keyPressed) {
@@ -142,18 +96,6 @@ public class Player {
 		this.damage = damage;
 	}
 
-	public Image getSprite() {
-		return spriteDefault;
-	}
-
-	public Image getSpriteRight() {
-		return spriteRight;
-	}
-
-	public void setSprite(Image sprite) {
-		this.spriteDefault = sprite;
-	}
-
 	public int getXLocation() {
 		return xLocation;
 	}
@@ -164,7 +106,10 @@ public class Player {
 
 	public Weapon getGun() {
 		return gun;
+	}
 
+	public SpawnableRender getWRender() {
+		return wRender;
 	}
 
 	public int getWidth() {
@@ -187,12 +132,16 @@ public class Player {
 		this.health = health;
 	}
 
-	public boolean isPoweredUp() {
-		return poweredUp;
-	}
-
 	public void setPoweredUp(boolean poweredUp) {
 		this.poweredUp = poweredUp;
+	}
+
+	public KeyCode getLastDirection() {
+		return lastDirection;
+	}
+
+	public boolean isPoweredUp() {
+		return poweredUp;
 	}
 
 }

@@ -1,26 +1,34 @@
+package logic;
+
 import java.util.ArrayList;
 import java.util.List;
 
+import graphics.GameRender;
+
 public class WaveHandler {
 
-	public List<Enemy> enemies;
+	public List<Grunt> enemies;
+	public List<Sheriff> sheriffs;
 	private int enemiesKilled;
 	private int enemiesPerWave;
 	private boolean firstWaveCleared = false;
-	private Location location;
+	private GameRender gRender;
 	private int Wave = 1;
+	private Game game;
 	private int score = 0;
+    private boolean overlayNeeded = false;
 
 	public WaveHandler(int enemiesPerWave) {
 		this.enemies = new ArrayList<>();
+		this.sheriffs = new ArrayList<>();
 		this.enemiesPerWave = enemiesPerWave;
 
 	}
 
 	public void spawnWave() {
 
-		if (getEnemies().isEmpty()) {
-			location.waveOverlay(Wave);
+		if (enemies.isEmpty() && sheriffs.isEmpty()) {
+			overlayNeeded = true;
 			Wave++;
 			score = score + 5;
 			enemiesPerWave += 1;
@@ -28,8 +36,7 @@ public class WaveHandler {
 			if (Wave % 3 == 0) {
 				Sheriff sheriff = new Sheriff(1, 5, 1);
 				sheriff.spawnYourself();
-				enemies.add(sheriff);
-				System.out.println(enemiesKilled);
+				sheriffs.add(sheriff);
 			}
 			for (int i = 1; i < enemiesPerWave; i++) {
 				enemiesKilled = 0;
@@ -55,7 +62,7 @@ public class WaveHandler {
 		}
 	}
 
-	public List<Enemy> getEnemies() {
+	public List<Grunt> getEnemies() {
 		return enemies;
 	}
 
@@ -65,10 +72,6 @@ public class WaveHandler {
 
 	public void setEnemiesKilled(int enemiesKilled) {
 		this.enemiesKilled = enemiesKilled;
-	}
-
-	public void setLocation(Location location) {
-		this.location = location;
 	}
 
 	public int getScore() {
@@ -82,7 +85,21 @@ public class WaveHandler {
 	public int getWave() {
 		return Wave;
 	}
-	
-	
+
+	public void setGameRender(GameRender gRender) {
+		this.gRender = gRender;
+	}
+
+	public void setGame(Game game) {
+		this.game = game;
+	}
+
+	public boolean isOverlayNeeded() {
+		return overlayNeeded;
+	}
+
+	public void setOverlayNeeded(boolean overlayNeeded) {
+		this.overlayNeeded = overlayNeeded;
+	}
 
 }

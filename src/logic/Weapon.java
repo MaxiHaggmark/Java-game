@@ -1,4 +1,4 @@
-import javafx.scene.canvas.GraphicsContext;
+package logic;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,16 +29,6 @@ public class Weapon {
 	public void updateBullets() {
 		for (Bullet bullet : bullets) {
 			bullet.update();
-		}
-	}
-
-	public void renderBullets(GraphicsContext gc) {
-
-		for (Bullet bullet : bullets) {
-
-			gc.setFill(bullet.getFill());
-			gc.fillOval(bullet.getTranslateX(), bullet.getTranslateY(), bullet.getBulletSize(), bullet.getBulletSize());
-
 		}
 	}
 

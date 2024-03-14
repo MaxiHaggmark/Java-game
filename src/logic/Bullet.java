@@ -1,9 +1,15 @@
+package logic;
+/**
+ * Klass för hur skotten ser ut, dess storlek, riktning, position och hitbox.
+ * @author vicfu062
+ */
+
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
 public class Bullet extends Circle {
-	
+
 	private boolean isHit;
 
 	private static int bulletSize = 10;
@@ -47,6 +53,5 @@ public class Bullet extends Circle {
 	public void setHit(boolean isHit) {
 		this.isHit = isHit;
 	}
-	
 
 }

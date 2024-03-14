@@ -1,19 +1,23 @@
+package logic;
 import java.util.Random;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
+
+import graphics.EntityRender;
 import javafx.scene.shape.Rectangle;
 
 public class Sheriff extends Enemy {
 
 	private Weapon gun;
-	private Image gruntSprite;
+	private int xLocation;
+	private int yLocation;
+	private EntityRender eRender;
 	private boolean bumped = false;
+	public boolean sheriffKilled = false;
 	
 	public Sheriff(int damage, int health, int attackSpeed) {
 		super(damage, health, attackSpeed);
 		gun = new Weapon();
-		gruntSprite = new Image("Images/sheriff.png", 150, 150, false, false);
-
+		this.sheriffKilled = false;
+		eRender = new EntityRender();
 	}
 
 	// @Override
@@ -27,17 +31,9 @@ public class Sheriff extends Enemy {
 		return randY;
 	}
 	
-	@Override
 	public void spawnYourself() {
 		xLocation = randomSpawnerX();
 		yLocation = randomSpawnerY();
-
-	}
-
-	@Override
-	public void render(GraphicsContext gc) {
-		gc.drawImage(gruntSprite, xLocation, yLocation);		
-
 	}
 
 	public Weapon getGun() {
@@ -74,6 +70,27 @@ public class Sheriff extends Enemy {
 	public void setBumped(boolean bumped) {
 		this.bumped = bumped;
 	}
+
+	public int getxLocation() {
+		return xLocation;
+	}
+
+	public int getyLocation() {
+		return yLocation;
+	}
+	
+	public boolean isSheriffKilled() {
+		return sheriffKilled;
+	}
+
+	public void setSheriffKilled(boolean sheriffKilled) {
+		this.sheriffKilled = sheriffKilled;
+	}
+
+	public EntityRender geteRender() {
+		return eRender;
+	}
+	
 	
 
 }
