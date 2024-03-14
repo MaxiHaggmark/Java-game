@@ -95,8 +95,11 @@ public class Main extends Application {
 			public void handle(long now) {
 				if (waveHandler.isOverlayNeeded()) {
 			        gRender.waveOverlay(waveHandler.getWave());
-			        waveHandler.setOverlayNeeded(false); // Reset the flag after showing the overlay
+			        waveHandler.setOverlayNeeded(false);
 			    }
+				if (player.getHealth() <= 0) {
+					gRender.waveOverlay(400);
+				}
 				game.update();
 				gRender.drawGame(waveHandler, player);
 			}
