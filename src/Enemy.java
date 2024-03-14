@@ -1,7 +1,3 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.shape.Rectangle;
 
@@ -10,9 +6,6 @@ public abstract class Enemy {
 	private int damage;
 	private int health;
 	private int attackSpeed;
-	private Player player;
-	//private ArrayList<Integer> xSpawnPoints;
-		//private ArrayList<Integer> ySpawnPoints;
 	
 	protected int xLocation;
 	protected int yLocation;
@@ -25,7 +18,6 @@ public abstract class Enemy {
 		this.attackSpeed = attackSpeed;
 	}
 	
-	//public abstract void attack(Player player);
 	
 	public abstract void spawnYourself();
 		

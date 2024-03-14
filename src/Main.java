@@ -3,10 +3,8 @@ import javafx.geometry.Pos;
 import javafx.stage.Stage;
 import javafx.scene.layout.*;
 import javafx.scene.*;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 
 import java.io.IOException;
@@ -32,10 +30,10 @@ public class Main extends Application {
 //		} catch (LineUnavailableException e) {
 //			e.printStackTrace();
 //		}
-	    primaryStage.setTitle("Gundown Sundown");
-	    Scene mainMenuScene = MainMenuScene(primaryStage);
-	    primaryStage.setScene(mainMenuScene);
-	    primaryStage.show();
+		primaryStage.setTitle("Gundown Sundown");
+		Scene mainMenuScene = MainMenuScene(primaryStage);
+		primaryStage.setScene(mainMenuScene);
+		primaryStage.show();
 	}
 
 	private Scene MainMenuScene(Stage primaryStage) {
@@ -43,7 +41,6 @@ public class Main extends Application {
 		menuLayout.setAlignment(Pos.CENTER);
 		Image backgroundImage = new Image("Images/gundownbackground.png");
 		BackgroundImage background = new BackgroundImage(backgroundImage, BackgroundRepeat.NO_REPEAT,
-
 				BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT,
 				new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, true, true));
 		Button startGameButton = new Button("Start the Gundown");

@@ -1,25 +1,12 @@
-import java.util.List;
 import java.util.Random;
-
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.util.Duration;
 
 public class Grunt extends Enemy {
 
 	private static Weapon gun;
-	private int testx = 10;
-	private int testy = 0;
-	private boolean shotIsShot = false;
-	private long lastShot = 0;
 	private Image gruntSprite;
-	
-	private int tempLocationX;
-	private int tempLocationY;
 
 	public Grunt(int damage, int health, int attackSpeed) {
 		super(damage, health, attackSpeed);
@@ -29,19 +16,19 @@ public class Grunt extends Enemy {
 	}
 
 	// @Override
-	public void attack(Player player, int xDirection, int yDirection) {	     
-	        double dirX = player.getXLocation() - xLocation;
-	        double dirY = player.getYLocation() - yLocation;  
-	        double length = Math.sqrt(dirX * dirX + dirY * dirY);
-	        dirX /= length;
-	        dirY /= length;
+	public void attack(Player player, int xDirection, int yDirection) {
 
-	     
-	        int bulletSpeed = 3; 
-	        gun.attack(xLocation, yLocation, (int)(dirX * bulletSpeed), (int)(dirY * bulletSpeed));
-	    
+		double dirX = player.getXLocation() - xLocation;
+		double dirY = player.getYLocation() - yLocation;
+		double length = Math.sqrt(dirX * dirX + dirY * dirY);
+		dirX /= length;
+		dirY /= length;
+
+		int bulletSpeed = 3;
+		gun.attack(xLocation, yLocation, (int) (dirX * bulletSpeed), (int) (dirY * bulletSpeed));
 
 	}
+
 	public static int randomSpawnerX() {
 		int randX = new Random().nextInt(1300 - 75) + 75;
 		return randX;
@@ -51,7 +38,7 @@ public class Grunt extends Enemy {
 		int randY = new Random().nextInt(800 - 75) + 75;
 		return randY;
 	}
-	
+
 	@Override
 	public void spawnYourself() {
 		xLocation = randomSpawnerX();
@@ -61,7 +48,7 @@ public class Grunt extends Enemy {
 
 	@Override
 	public void render(GraphicsContext gc) {
-		gc.drawImage(gruntSprite, xLocation, yLocation);		
+		gc.drawImage(gruntSprite, xLocation, yLocation);
 //		gc.setFill(Color.BLACK);
 //		gc.fillRect(xLocation, yLocation, 25, 25);
 
@@ -70,11 +57,10 @@ public class Grunt extends Enemy {
 	public static Weapon getGun() {
 		return gun;
 	}
-	
+
 	@Override
-	public Rectangle getHitBox() {   // fattar inte riktigt hur dehär funkar
+	public Rectangle getHitBox() { // fattar inte riktigt hur dehär funkar
 		return new Rectangle(xLocation, yLocation, 75, 100);
 	}
-
 
 }

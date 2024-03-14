@@ -5,10 +5,8 @@ public class WaveHandler {
 
 	public List<Enemy> enemies;
 	private int enemiesKilled;
-	// de blev specifikt för grunts nu men vi får lösa fler enemies sen
 	private int enemiesPerWave;
 	private boolean firstWaveCleared = false;
-	private int sheriffCounter = 1;
 	private Location location;
 	private int Wave = 1;
 	private int score = 0;

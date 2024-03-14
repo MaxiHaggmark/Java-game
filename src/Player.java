@@ -1,12 +1,10 @@
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
-import javafx.util.Duration;
+
 
 public class Player {
 	private int damage;
@@ -22,7 +20,6 @@ public class Player {
 	private Image spriteDefault;
 	private Image spriteRight;
 	private Image spriteLeft;
-	private Rectangle hitBox;
 	private boolean poweredUp;
 	private Image powerUpStatus;
 	private Image powerUpStatusRight;
@@ -42,7 +39,6 @@ public class Player {
 		hearts = new Image("Images/heart.png", 30, 30, false, false);
 
 		gun = new Weapon();
-		hitBox = new Rectangle(xLocation, yLocation, 75, 100);
 	}
 
 	public void Attack() {

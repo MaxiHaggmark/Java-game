@@ -1,63 +1,45 @@
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
-
 import java.util.ArrayList;
-
 import java.util.List;
 
+public class Weapon {
 
-public class Weapon{
-	
 	private List<Bullet> bullets;
-	 private long startShotCooldown = 0; 
-	    private int Shotcooldown = 400;
-	
-	
-	   public Weapon() {
-	        bullets = new ArrayList<>();
-	    }
-	  
+	private long startShotCooldown = 0;
+	private int Shotcooldown = 400;
 
-	
-	public void attack(int spawnX, int spawnY, int dirX, int dirY) {
-		  long currentTime = System.currentTimeMillis(); 
-	       if (currentTime - startShotCooldown >= Shotcooldown) {
-    Bullet bullet = new Bullet(spawnX, spawnY + 45, dirX, dirY);
-    bullets.add(bullet);
-    startShotCooldown = currentTime;
-	        }
-	
-	
-	
-	
+	public Weapon() {
+		bullets = new ArrayList<>();
 	}
 
+	public void attack(int spawnX, int spawnY, int dirX, int dirY) {
+		long currentTime = System.currentTimeMillis();
+		if (currentTime - startShotCooldown >= Shotcooldown) {
+			Bullet bullet = new Bullet(spawnX, spawnY + 45, dirX, dirY);
+			bullets.add(bullet);
+			startShotCooldown = currentTime;
+		}
 
-	
+	}
+
 	public List<Bullet> getBullets() {
-	        return bullets;
-	    }
-	
-	   public void updateBullets() {
-	        for (Bullet bullet : bullets) {
-	            bullet.update();        
-	        }	
-	    }
-	   
-	   public void renderBullets(GraphicsContext gc) {
-			
-	        for (Bullet bullet : bullets) {
-	        	
-	            gc.setFill(bullet.getFill());
-	            gc.fillOval(bullet.getTranslateX(), bullet.getTranslateY(), bullet.getBulletSize(), bullet.getBulletSize());
-	          
-	        }
-	    }
+		return bullets;
+	}
 
-	
-	
-           
-	   
+	public void updateBullets() {
+		for (Bullet bullet : bullets) {
+			bullet.update();
+		}
+	}
+
+	public void renderBullets(GraphicsContext gc) {
+
+		for (Bullet bullet : bullets) {
+
+			gc.setFill(bullet.getFill());
+			gc.fillOval(bullet.getTranslateX(), bullet.getTranslateY(), bullet.getBulletSize(), bullet.getBulletSize());
+
+		}
+	}
+
 }

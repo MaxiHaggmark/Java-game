@@ -1,23 +1,13 @@
-
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-
 import java.util.List;
-
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
-
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.util.Duration;
@@ -26,17 +16,13 @@ public class Location extends Canvas {
 	private int width = 1400;
 	private int height = 900;
 	private Player player;
-	private ArrayList<Powerup> powerUps;
 	private long lastPUPSpawn;
 	private boolean pUPSpawned = false;
 	private HPUP heart;
 	private Deagle deagle;
-	private Grunt grunt;
-	private long lastShot;
 	private CollisionHandling cHandler;
-	private Bullet bullet;
 	private WaveHandler waveHandler;
-	private SimpleAudioPlayer audioPlayer;
+	private audioPlayer audioPlayer;
 	private boolean gameActive = true;
 	List<Bullet> bulletsToRemove = new ArrayList<>();
 	List<Enemy> enemiesToRemove = new ArrayList<>();
@@ -51,10 +37,10 @@ public class Location extends Canvas {
 		heart = new HPUP();
 		deagle = new Deagle();
 		try {
-	        audioPlayer = new SimpleAudioPlayer("Sounds/hurt_c_08-102842.wav");
-	    } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
-	        e.printStackTrace();
-	    }
+			audioPlayer = new audioPlayer("Sounds/hurt_c_08-102842.wav");
+		} catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+			e.printStackTrace();
+		}
 
 	}
 
@@ -62,8 +48,6 @@ public class Location extends Canvas {
 
 		if (player.isMovementKey(keyPressed)) {
 			player.movePlayer(keyPressed);
-			GraphicsContext gc = getGraphicsContext2D();
-//waveOverlay();
 		}
 	}
 
@@ -157,8 +141,8 @@ public class Location extends Canvas {
 					// tiden
 					System.out.println("Träff");
 					if (audioPlayer != null) {
-			            audioPlayer.play();
-			        }
+						audioPlayer.play();
+					}
 					bulletsToRemove.add(bullet);
 					enemies.setHealth(enemies.getHealth() - player.getDamage());
 					if (enemies.getHealth() <= 0) {
@@ -174,8 +158,8 @@ public class Location extends Canvas {
 			for (Bullet bullet : Grunt.getGun().getBullets()) {
 				if (cHandler.isColliding(bullet.getHitBox(), player.getHitBox()) && !bullet.isHit()) {
 					if (audioPlayer != null) {
-			            audioPlayer.play();
-			        }
+						audioPlayer.play();
+					}
 					bulletsToRemove.add(bullet);
 					player.setHealth(player.getHealth() - 1);
 					bullet.setHit(true);
@@ -194,7 +178,8 @@ public class Location extends Canvas {
 					lastBump = System.currentTimeMillis();
 					((Sheriff) sherrif).setBumped(true);
 				}
-				if (cHandler.isColliding(sherrif.getHitBox(), player.getHitBox()) && ((Sheriff) sherrif).isBumped() == false) {
+				if (cHandler.isColliding(sherrif.getHitBox(), player.getHitBox())
+						&& ((Sheriff) sherrif).isBumped() == false) {
 					player.setHealth(player.getHealth() - 2);
 					((Sheriff) sherrif).setBumped(true);
 				}
@@ -260,7 +245,7 @@ public class Location extends Canvas {
 				Scoreboard.saveScore(waveHandler.getScore());
 			}
 			showScores();
-			waveOverlay(width); // fusk lösning ska fixas men fungerar ytligt
+			waveOverlay(width);
 			isEnded = true;
 		}
 	}
