@@ -41,7 +41,7 @@ public class Sheriff extends Enemy {
 	}
 
 	@Override
-	protected void attack(Player player, int xLocation2, int yLocation2) {
+	public void attack(Player player, int xLocation2, int yLocation2) {
 		
 		 double movementSpeed = 1.0;	  
 		    if (xLocation < player.getXLocation()) {

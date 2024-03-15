@@ -97,13 +97,18 @@ public class GameRender extends Canvas {
 			for (Grunt enemies : waveHandler.enemies) {
 				Grunt.getERender().renderGrunt(gc, enemies);
 			}
-			for (Sheriff sheriff : waveHandler.sheriffs) {
-				sheriff.geteRender().renderSheriff(gc, sheriff);
+			for (Sheriff sheriffs : waveHandler.sheriffs) {
+				sheriffs.geteRender().renderSheriff(gc, sheriffs);
 			}
 
 			for (Grunt enemies : waveHandler.enemies) {
 				if (enemies != null) {
 					enemies.attack(player, player.getXLocation(), player.getYLocation());
+				}
+			}
+			for (Sheriff sheriffs : waveHandler.sheriffs) {
+				if (sheriffs != null) {
+					sheriffs.attack(player, player.getXLocation(), player.getYLocation());
 				}
 			}
 			endGame();

@@ -147,7 +147,7 @@ public class Game {
 		player.getGun().getBullets().removeAll(bulletsToRemove);
 		waveHandler.getEnemies().removeAll(enemiesToRemove);
 		if (waveHandler.sheriffs != null) {
-			waveHandler.sheriffs.removeAll(enemiesToRemove);
+	     // waveHandler.getSheriffs().removeAll(enemiesToRemove);
 		}
 
 	}

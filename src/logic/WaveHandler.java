@@ -65,6 +65,10 @@ public class WaveHandler {
 	public List<Grunt> getEnemies() {
 		return enemies;
 	}
+	
+	public List<Sheriff> getSheriffs() {
+		return sheriffs;
+	}
 
 	public int getEnemiesKilled() {
 		return enemiesKilled;
