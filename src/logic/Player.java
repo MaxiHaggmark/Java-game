@@ -1,16 +1,18 @@
 package logic;
-
+/**
+ * Klass för spelarens variabler, t.ex health, damage, position.
+ * Uppdaterar även spelarens plats med knapptryck.
+ * @author maxha735
+ * @author vicfu062
+ */
 import graphics.EntityRender;
 import graphics.SpawnableRender;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.shape.Rectangle;
 
 public class Player {
 	private int damage;
 	private int health;
-	private int attackSpeed;
 	private int width = 50;
 	private int height = 50;
 	private int xLocation;
@@ -22,10 +24,9 @@ public class Player {
 	private SpawnableRender wRender;
 	private boolean poweredUp;
 
-	public Player(int damage, int health, int attackSpeed, int xLocation, int yLocation) {
+	public Player(int damage, int health, int xLocation, int yLocation) {
 		this.damage = damage;
 		this.health = health;
-		this.attackSpeed = attackSpeed;
 		this.xLocation = xLocation;
 		this.yLocation = yLocation;
 

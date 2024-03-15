@@ -1,4 +1,8 @@
 package logic;
+/**
+ * Klass för bossen, Sheriff, som ärver av Enemy. Rör sig mot spelarens plats med en fast hastighet.
+ * @author vicfu062
+ */
 import java.util.Random;
 
 import graphics.EntityRender;
@@ -13,8 +17,8 @@ public class Sheriff extends Enemy {
 	private boolean bumped = false;
 	public boolean sheriffKilled = false;
 	
-	public Sheriff(int damage, int health, int attackSpeed) {
-		super(damage, health, attackSpeed);
+	public Sheriff(int damage, int health) {
+		super(damage, health);
 		gun = new Weapon();
 		this.sheriffKilled = false;
 		eRender = new EntityRender();

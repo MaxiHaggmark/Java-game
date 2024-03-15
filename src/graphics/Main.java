@@ -1,4 +1,10 @@
 package graphics;
+
+/**
+ * Main klassen där huvudmeny och spelet skapas.
+ * @author maxha735
+ * @author vicfu062
+ */
 import javafx.application.*;
 
 import javafx.geometry.Pos;
@@ -11,12 +17,6 @@ import javafx.scene.*;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-
-import java.io.IOException;
-
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
-
 import javafx.animation.AnimationTimer;
 
 public class Main extends Application {
@@ -26,15 +26,6 @@ public class Main extends Application {
 	}
 
 	public void start(Stage primaryStage) {
-//		try {
-//			audioPlayer audioPlayer = new audioPlayer("sd");
-//		} catch (UnsupportedAudioFileException e) {
-//			e.printStackTrace();
-//		} catch (IOException e) {
-//			e.printStackTrace();
-//		} catch (LineUnavailableException e) {
-//			e.printStackTrace();
-//		}
 		primaryStage.setTitle("Gundown Sundown");
 		Scene mainMenuScene = MainMenuScene(primaryStage);
 		primaryStage.setScene(mainMenuScene);
@@ -71,12 +62,12 @@ public class Main extends Application {
 		primaryStage.setWidth(1400);
 		primaryStage.setHeight(925);
 
-		Player player = new Player(1, 5, 5, 100, 100);
+		Player player = new Player(1, 5, 100, 100);
 		WaveHandler waveHandler = new WaveHandler(2);
 		EntityRender eRender = new EntityRender();
 		Game game = new Game(player, waveHandler);
+
 		GameRender gRender = new GameRender(game, player, waveHandler);
-		waveHandler.setGame(game);
 
 		HBox mainContent = new HBox(gRender);
 
@@ -94,9 +85,9 @@ public class Main extends Application {
 
 			public void handle(long now) {
 				if (waveHandler.isOverlayNeeded()) {
-			        gRender.waveOverlay(waveHandler.getWave());
-			        waveHandler.setOverlayNeeded(false);
-			    }
+					gRender.waveOverlay(waveHandler.getWave());
+					waveHandler.setOverlayNeeded(false);
+				}
 				if (player.getHealth() <= 0) {
 					gRender.waveOverlay(400);
 				}

@@ -1,4 +1,8 @@
 package logic;
+/**
+ * Klass för scoreboard logiken. Hämtar/skriver en fil som det nuvarande scoret sparas på en ny rad. Skriver även ut scores.
+ * @author maxha735
+ */
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;

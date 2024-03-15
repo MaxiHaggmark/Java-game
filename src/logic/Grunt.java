@@ -19,8 +19,8 @@ public class Grunt extends Enemy {
 	private int xLocation;
 	private int yLocation;
 
-	public Grunt(int damage, int health, int attackSpeed) {
-		super(damage, health, attackSpeed);
+	public Grunt(int damage, int health) {
+		super(damage, health);
 		gun = new Weapon();
 		wRender = new SpawnableRender();
 		eRender = new EntityRender();

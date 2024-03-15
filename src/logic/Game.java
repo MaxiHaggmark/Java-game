@@ -1,22 +1,14 @@
+/**
+ * Klass som hanterar stor del av spelets logik, exempelvis uppdateringen av kollisioner och att spawna saker.
+ * @author maxha735
+ * @author vicfu062
+ */
 package logic;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
-
-import graphics.EntityRender;
-import graphics.GameRender;
-import graphics.SpawnableRender;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.util.Duration;
 
 public class Game {
 	private long lastPUPSpawn;
@@ -24,14 +16,12 @@ public class Game {
 	public HPUP heart;
 	private Player player;
 	private WaveHandler waveHandler;
-	private SpawnableRender wRender;
 	public Deagle deagle;
 	private CollisionHandling cHandler;
 	private audioPlayer audioPlayer;
 	private boolean gameActive = true;
 	List<Bullet> bulletsToRemove = new ArrayList<>();
 	List<Enemy> enemiesToRemove = new ArrayList<>();
-	private EntityRender eRender;
 
 	public Game(Player player, WaveHandler waveHandler) {
 		cHandler = new CollisionHandling();
@@ -40,7 +30,6 @@ public class Game {
 		this.gameActive = true;
 		heart = new HPUP();
 		deagle = new Deagle();
-		eRender = new EntityRender();
 		try {
 			audioPlayer = new audioPlayer("Sounds/hurt_c_08-102842.wav");
 		} catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
@@ -55,9 +44,9 @@ public class Game {
 			return;
 		}
 		// så vi kan pausa spelet
-			checkCollision();
-			enemiesAndPowerups(System.currentTimeMillis());
-			waveHandler.spawnFirstWave();
+		checkCollision();
+		enemiesAndPowerups(System.currentTimeMillis());
+		waveHandler.spawnFirstWave();
 
 	}
 
@@ -92,9 +81,10 @@ public class Game {
 				}
 			}
 		}
-		if (waveHandler.sheriffs != null) {
-			for (Bullet bullet : player.getGun().getBullets()) {
-				for (Sheriff sheriff : waveHandler.sheriffs) {
+
+		for (Bullet bullet : player.getGun().getBullets()) {
+			for (Sheriff sheriff : waveHandler.sheriffs) {
+				if (cHandler.isColliding(sheriff.getHitBox(), bullet.getHitBox())) {
 					if (audioPlayer != null) {
 						audioPlayer.play();
 					}
@@ -116,29 +106,27 @@ public class Game {
 						audioPlayer.play();
 					}
 					bulletsToRemove.add(bullet);
-					player.setHealth(player.getHealth() - 1);
+					player.setHealth(player.getHealth() - grunt.getDamage());
 					bullet.setHit(true);
 				}
 			}
 		}
 
 		// Sheriff-player
-		if (waveHandler.sheriffs != null) {
-			for (Sheriff sherrif : waveHandler.sheriffs) {
-				if (sherrif instanceof Sheriff) {
-					long lastBump = 0L;
-					if (((Sheriff) sherrif).isBumped() == true && System.currentTimeMillis() - lastBump >= 5000) {
-						((Sheriff) sherrif).setBumped(false);
-					}
-					if (((Sheriff) sherrif).isBumped() == false && System.currentTimeMillis() - lastBump >= 5000) {
-						lastBump = System.currentTimeMillis();
-						((Sheriff) sherrif).setBumped(true);
-					}
-					if (cHandler.isColliding(sherrif.getHitBox(), player.getHitBox())
-							&& ((Sheriff) sherrif).isBumped() == false) {
-						player.setHealth(player.getHealth() - 2);
-						((Sheriff) sherrif).setBumped(true);
-					}
+		for (Sheriff sherrif : waveHandler.sheriffs) {
+			if (sherrif instanceof Sheriff) {
+				long lastBump = 0L;
+				if (((Sheriff) sherrif).isBumped() == true && System.currentTimeMillis() - lastBump >= 5000) {
+					((Sheriff) sherrif).setBumped(false);
+				}
+				if (((Sheriff) sherrif).isBumped() == false && System.currentTimeMillis() - lastBump >= 5000) {
+					lastBump = System.currentTimeMillis();
+					((Sheriff) sherrif).setBumped(true);
+				}
+				if (cHandler.isColliding(sherrif.getHitBox(), player.getHitBox())
+						&& ((Sheriff) sherrif).isBumped() == false) {
+					player.setHealth(player.getHealth() - 2);
+					((Sheriff) sherrif).setBumped(true);
 				}
 			}
 		}
@@ -146,9 +134,7 @@ public class Game {
 		// rensar listorna, den här delen ska funka
 		player.getGun().getBullets().removeAll(bulletsToRemove);
 		waveHandler.getEnemies().removeAll(enemiesToRemove);
-		if (waveHandler.sheriffs != null) {
-	     // waveHandler.getSheriffs().removeAll(enemiesToRemove);
-		}
+		waveHandler.getSheriffs().removeAll(enemiesToRemove);
 
 	}
 
@@ -166,7 +152,6 @@ public class Game {
 			deagle.spawnYourself();
 		}
 	}
-
 
 	public boolean isGameActive() {
 		return gameActive;

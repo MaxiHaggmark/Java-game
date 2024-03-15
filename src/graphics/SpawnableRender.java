@@ -1,5 +1,9 @@
 package graphics;
-
+/**
+ * Klass för grafiken bakom saker som spawnar på skärmen, powerups samt skotten.
+ * @author maxha735
+ * @author vicfu062
+ */
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import logic.Bullet;

@@ -1,9 +1,11 @@
 package logic;
 
+/**
+ * Klassen för logiken bakom waves i spelet. Har hand om logiken bakom hur fiender ska spawnas/boss ska spawnas.
+ * @author vicfu062
+ */
 import java.util.ArrayList;
 import java.util.List;
-
-import graphics.GameRender;
 
 public class WaveHandler {
 
@@ -12,11 +14,9 @@ public class WaveHandler {
 	private int enemiesKilled;
 	private int enemiesPerWave;
 	private boolean firstWaveCleared = false;
-	private GameRender gRender;
 	private int Wave = 1;
-	private Game game;
 	private int score = 0;
-    private boolean overlayNeeded = false;
+	private boolean overlayNeeded = false;
 
 	public WaveHandler(int enemiesPerWave) {
 		this.enemies = new ArrayList<>();
@@ -34,13 +34,13 @@ public class WaveHandler {
 			enemiesPerWave += 1;
 
 			if (Wave % 3 == 0) {
-				Sheriff sheriff = new Sheriff(1, 5, 1);
+				Sheriff sheriff = new Sheriff(1, 5);
 				sheriff.spawnYourself();
 				sheriffs.add(sheriff);
 			}
 			for (int i = 1; i < enemiesPerWave; i++) {
 				enemiesKilled = 0;
-				Grunt grunt = new Grunt(1, 2, 1);
+				Grunt grunt = new Grunt(1, 2);
 				grunt.spawnYourself();
 				enemies.add(grunt);
 			}
@@ -50,7 +50,7 @@ public class WaveHandler {
 	public void spawnFirstWave() {
 		if (!firstWaveCleared) {
 			for (int i = 0; i < 2; i++) {
-				Grunt grunt = new Grunt(1, 2, 1);
+				Grunt grunt = new Grunt(1, 2);
 				grunt.spawnYourself();
 				enemies.add(grunt);
 				firstWaveCleared = true;
@@ -65,7 +65,7 @@ public class WaveHandler {
 	public List<Grunt> getEnemies() {
 		return enemies;
 	}
-	
+
 	public List<Sheriff> getSheriffs() {
 		return sheriffs;
 	}
@@ -88,14 +88,6 @@ public class WaveHandler {
 
 	public int getWave() {
 		return Wave;
-	}
-
-	public void setGameRender(GameRender gRender) {
-		this.gRender = gRender;
-	}
-
-	public void setGame(Game game) {
-		this.game = game;
 	}
 
 	public boolean isOverlayNeeded() {

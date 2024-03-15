@@ -8,7 +8,6 @@ package logic;
 import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.shape.Rectangle;
 
 public class HPUP extends Powerup {

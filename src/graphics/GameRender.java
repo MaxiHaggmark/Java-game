@@ -1,5 +1,8 @@
 package graphics;
-
+/**
+ * Klass för att rita ut spelet samt dess komponenter, uppdateras tillsammans med Game logiken i Main.
+ * @author maxha735
+ */
 import javafx.animation.KeyFrame;
 
 import javafx.animation.Timeline;
@@ -25,7 +28,6 @@ public class GameRender extends Canvas {
 	private Game game;
 	private EntityRender eRender;
 	private SpawnableRender wRender;
-//	private GraphicsContext gc = getGraphicsContext2D();
 
 	public GameRender(Game game, Player player, WaveHandler waveHandler) {
 		this.game = game;
@@ -58,29 +60,26 @@ public class GameRender extends Canvas {
 				waveOverlay(waveHandler.getWave());
 			}
 			GraphicsContext gc = getGraphicsContext2D();
-			gc.clearRect(0, 0, getWidth(), getHeight());
 			if (waveHandler.getWave() % 3 != 0) {
 				gc.setFill(Color.DARKGOLDENROD);
-				gc.fillRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
-
+				gc.fillRect(0, 0, width, height);
 				gc.setLineWidth(75);
 				gc.setStroke(Color.SADDLEBROWN);
-				gc.strokeRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
-
+				gc.strokeRect(0, 0, width, height);
 				gc.setLineWidth(5);
 				gc.setStroke(Color.BLACK);
-				gc.strokeRect(35, 35, gc.getCanvas().getWidth() - 70, gc.getCanvas().getHeight() - 70);
+				gc.strokeRect(35, 35, width - 70, height - 70);
 			} else {
-				gc.setFill(Color.AZURE);
-				gc.fillRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
+				gc.setFill(Color.DIMGRAY);
+				gc.fillRect(0, 0, width, height);
 
 				gc.setLineWidth(75);
 				gc.setStroke(Color.SADDLEBROWN);
-				gc.strokeRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
+				gc.strokeRect(0, 0, width, height);
 
 				gc.setLineWidth(5);
 				gc.setStroke(Color.BLACK);
-				gc.strokeRect(35, 35, gc.getCanvas().getWidth() - 70, gc.getCanvas().getHeight() - 70);
+				gc.strokeRect(35, 35, width - 70, height - 70);
 			}
 
 			eRender.drawPlayer(gc, player);

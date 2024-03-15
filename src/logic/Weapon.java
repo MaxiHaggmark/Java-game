@@ -1,4 +1,8 @@
 package logic;
+/**
+ * Klass för vapnet som skjuter skotten i spelet. Hanterar skotten och dess riktning.
+ * @author vicfu062
+ */
 import java.util.ArrayList;
 import java.util.List;
 
